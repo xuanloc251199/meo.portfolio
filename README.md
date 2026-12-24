@@ -46,11 +46,12 @@ Hoặc chạy qua Laragon: truy cập `http://meo.portfolio.test` (file `.htacce
 - URL: `/stage` — giao diện portfolio mới, dùng chung dữ liệu admin với trang chủ, song ngữ EN/VI, đang `noindex`.
 - File: `resources/views/stage/index.blade.php`, `public/css/stage.css`, `public/js/stage.js`.
 
-## Giao diện "Glow" (bản xem thử)
+## Trang chủ (giao diện "Glow")
 
-- URL: `/glow` — dựng lại theo bố cục và chuyển động của trang nhoclucyfer.topfolio.net, đang `noindex`.
+- URL: `/` — dựng lại theo bố cục và chuyển động của trang nhoclucyfer.topfolio.net. `/glow` chuyển hướng về đây.
+- Trang chủ cũ (song ngữ, có biểu mẫu liên hệ) nằm ở `/classic`, gắn `noindex`.
 - Dự án, dịch vụ, thành tích, công cụ, ảnh đại diện lấy từ admin; tên, liên hệ, 6 dự án tiêu biểu và danh sách khách hàng sửa trong `config/glow.php`.
-- File: `resources/views/glow/` (`index`, `defs` = hình SVG dùng chung, `studio` = cảnh bàn làm việc), `public/css/glow.css`, `public/js/glow.js`.
+- File: `resources/views/glow/` (`index`, `defs` = icon SVG dùng chung), `public/img/glow/` (hình 3D), `public/css/glow.css`, `public/js/glow.js`.
 
 ## Trình tạo mã QR (trang ẩn)
 

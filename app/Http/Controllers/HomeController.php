@@ -11,9 +11,10 @@ use App\Models\Tool;
 
 class HomeController extends Controller
 {
+    /** Trang chủ cũ, nay ở /classic. */
     public function index()
     {
-        return view('home', $this->portfolioData());
+        return response()->view('home', $this->portfolioData())->header('X-Robots-Tag', 'noindex');
     }
 
     /** Giao diện "Sân khấu" — dùng chung dữ liệu với trang chủ. */
@@ -22,7 +23,7 @@ class HomeController extends Controller
         return view('stage.index', $this->portfolioData());
     }
 
-    /** Giao diện "Glow" — dựng theo bố cục trang nhoclucyfer.topfolio.net. */
+    /** Trang chủ, giao diện "Glow" — dựng theo bố cục trang nhoclucyfer.topfolio.net. */
     public function glow()
     {
         $data = $this->portfolioData();

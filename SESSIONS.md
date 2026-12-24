@@ -40,6 +40,11 @@ Dựng lại https://nhoclucyfer.topfolio.net/ trong Laravel: giữ bố cục, 
   - `public/css/glow.css` — sửa selector `svg` thành `img`; bỏ `.key`, thêm `.touch__hand`; vòng `pulse` canh theo ô kính trong ảnh.
   - `resources/views/glow/defs.blade.php` — xóa 6 symbol và gradient không còn dùng.
 
+#### Task 5: Đưa giao diện Glow lên trang chủ
+- `routes/web.php` — `/` dùng `glow()`, `/glow` chuyển hướng 301 về `/`, trang cũ ở `/classic` (gắn `noindex`).
+- `resources/views/glow/index.blade.php` — bỏ `noindex`, thêm canonical và thẻ Open Graph.
+- **Ghi chú:** trang chủ mới chỉ có tiếng Việt và liên hệ qua email; bản EN/VI và biểu mẫu liên hệ còn ở `/classic`.
+
 ### Vấn đề còn tồn đọng
 - Email, số điện thoại và thành phố lấy theo trang Topfolio, đang khác với phần Settings trong admin.
 - Chưa có link Behance (`config/glow.php` để trống nên nút tự ẩn).

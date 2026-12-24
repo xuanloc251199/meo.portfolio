@@ -6,7 +6,12 @@ use App\Http\Controllers\QrController;
 use App\Http\Controllers\SeoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
+// Trang chủ dùng giao diện "Glow"; đường dẫn xem thử cũ chuyển về đây.
+Route::get('/', [HomeController::class, 'glow'])->name('home');
+Route::redirect('/glow', '/', 301);
+
+// Trang chủ cũ (song ngữ, có biểu mẫu liên hệ) — giữ lại, không cho tìm kiếm.
+Route::get('/classic', [HomeController::class, 'index'])->name('classic');
 
 Route::get('/lang/{locale}', function (string $locale) {
     abort_unless(in_array($locale, \App\Http\Middleware\SetLocale::LOCALES, true), 404);
@@ -25,6 +30,3 @@ Route::get('/seo', [SeoController::class, 'index'])->name('seo');
 
 // Giao diện portfolio mới "Sân khấu" — bản xem thử, chưa thay trang chủ.
 Route::get('/stage', [HomeController::class, 'stage'])->name('stage');
-
-// Giao diện "Glow" — dựng theo bố cục nhoclucyfer.topfolio.net, bản xem thử.
-Route::get('/glow', [HomeController::class, 'glow'])->name('glow');
