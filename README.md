@@ -41,6 +41,17 @@ Hoặc chạy qua Laragon: truy cập `http://meo.portfolio.test` (file `.htacce
 - `public/css`, `public/js`, `public/img`, `public/fonts` — assets của template gốc.
 - `source-files/` — mã nguồn gốc các thư viện JS của template (tham khảo, không được serve).
 
+## Giao diện "Sân khấu" (bản xem thử)
+
+- URL: `/stage` — giao diện portfolio mới, dùng chung dữ liệu admin với trang chủ, song ngữ EN/VI, đang `noindex`.
+- File: `resources/views/stage/index.blade.php`, `public/css/stage.css`, `public/js/stage.js`.
+
+## Giao diện "Glow" (bản xem thử)
+
+- URL: `/glow` — dựng lại theo bố cục và chuyển động của trang nhoclucyfer.topfolio.net, đang `noindex`.
+- Dự án, dịch vụ, thành tích, công cụ, ảnh đại diện lấy từ admin; tên, liên hệ, 6 dự án tiêu biểu và danh sách khách hàng sửa trong `config/glow.php`.
+- File: `resources/views/glow/` (`index`, `defs` = hình SVG dùng chung, `studio` = cảnh bàn làm việc), `public/css/glow.css`, `public/js/glow.js`.
+
 ## Trình tạo mã QR (trang ẩn)
 
 - URL: `/qr` — **không** được liên kết ở đâu trong portfolio, chỉ truy cập qua link trực tiếp (có `meta robots noindex`).
@@ -49,6 +60,17 @@ Hoặc chạy qua Laragon: truy cập `http://meo.portfolio.test` (file `.htacce
 - Tùy chỉnh: màu mã/nền (có **nền trong suốt**), kiểu chấm & góc (chọn bằng nút minh họa trực quan), mức sửa lỗi, cỡ xem trước, lề, logo ở giữa, khung + chữ CTA.
 - Tải về: **PNG / JPG / WEBP / SVG**, chọn kích thước xuất (512–4096px hoặc tùy chỉnh, mặc định 1920×1920). Khung CTA ghép vào các định dạng ảnh; JPG không có kênh alpha nên nền trong suốt tự chuyển thành trắng.
 - Giao diện dùng chung design tokens + dark/light theming với portfolio (`public/css/qr.css` + Phosphor icons từ `plugins.css`).
+
+## Chuẩn hóa bài viết SEO (trang ẩn)
+
+- URL: `/seo` — **không** được liên kết ở đâu trong portfolio, chỉ truy cập qua link trực tiếp (có `meta robots noindex`).
+- Xử lý hoàn toàn phía client (`public/js/seo.js`), nội dung bài viết không gửi về server; bản nháp lưu trong `localStorage`.
+- **Dọn định dạng:** dán từ Word / Google Docs / Markdown → tự lọc `span`, `style`, `class`, `<o:p>`, script/style; đổi `b/i` thành `strong/em`; đổi dòng “•, -, 1.” thành `ul/ol`; chuẩn hóa khoảng trắng & dấu câu; xóa đoạn rỗng; thêm `rel="noopener"` cho link ngoài; gắn `id` cho heading.
+- **Chấm điểm on-page:** 25 mục kiểm tra chia 5 nhóm (tiêu đề & mô tả, từ khóa, cấu trúc, nội dung & đọc hiểu, liên kết & hình ảnh), có điểm tổng 0–100 theo trọng số.
+- **Xem trước Google (SERP)** desktop/mobile với cắt chuỗi theo độ rộng pixel thật; đếm ký tự tiêu đề/mô tả theo ngưỡng khuyến nghị.
+- **Thống kê:** số từ, phút đọc, mật độ từ khóa, số heading/liên kết/hình ảnh, độ dài câu trung bình, độ dễ đọc, bảng cụm từ nổi bật.
+- **Xuất:** HTML sạch (pretty-print), Markdown, thẻ meta (title/description/canonical/OG/Twitter), JSON-LD `BlogPosting`, mục lục `<nav>`, văn bản thuần — sao chép hoặc tải file.
+- Giao diện dùng chung design tokens + dark/light theming với portfolio (`public/css/seo.css` + Phosphor icons từ `plugins.css`).
 
 ## Cấu hình mail
 

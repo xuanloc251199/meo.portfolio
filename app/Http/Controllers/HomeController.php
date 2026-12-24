@@ -13,7 +13,39 @@ class HomeController extends Controller
 {
     public function index()
     {
-        return view('home', [
+        return view('home', $this->portfolioData());
+    }
+
+    /** Giao diện "Sân khấu" — dùng chung dữ liệu với trang chủ. */
+    public function stage()
+    {
+        return view('stage.index', $this->portfolioData());
+    }
+
+    /** Giao diện "Glow" — dựng theo bố cục trang nhoclucyfer.topfolio.net. */
+    public function glow()
+    {
+        $data = $this->portfolioData();
+        $ids = config('glow.featured', []);
+        $featured = $data['projects']->whereIn('id', $ids)->sortBy(fn ($p) => array_search($p->id, $ids))->values();
+
+        // Dự án tiêu biểu đứng đầu thư mục để làm ảnh bìa.
+        $folders = $data['projects']->groupBy('type')
+            ->map(fn ($items) => $items->sortBy(fn ($p) => $featured->contains('id', $p->id) ? 0 : 1)->values());
+
+        // Chưa chọn thì lấy xen kẽ từng loại để không dồn vào một mảng.
+        if ($featured->isEmpty()) {
+            $featured = collect(range(0, 5))
+                ->flatMap(fn (int $i) => $folders->map(fn ($items) => $items->get($i))->filter()->values())
+                ->take(6);
+        }
+
+        return view('glow.index', $data + ['folders' => $folders->take(4), 'featured' => $featured, 'me' => config('glow')]);
+    }
+
+    private function portfolioData(): array
+    {
+        return [
             'projects' => Project::with('tags')->orderBy('sort_order')->get(),
             'tools' => Tool::orderBy('sort_order')->get(),
             'services' => Service::with('tags')->orderBy('sort_order')->get(),
@@ -25,6 +57,6 @@ class HomeController extends Controller
                     ? $setting->value_vi
                     : $setting->value,
             ]),
-        ]);
+        ];
     }
 }

@@ -4,6 +4,143 @@ Lịch sử các phiên làm việc với dự án.
 
 ---
 
+## [2026-12-24] — Dựng lại trang Topfolio thành giao diện "Glow" (`/glow`)
+
+### Mục tiêu
+Dựng lại https://nhoclucyfer.topfolio.net/ trong Laravel: giữ bố cục, tỷ lệ, font và chuyển động, dùng dữ liệu thật trong admin.
+
+### Changelog chi tiết theo task
+
+#### Task 1: Dữ liệu và route
+- **Thay đổi:**
+  - `app/Http/Controllers/HomeController.php` — thêm `glow()`: gom thư mục theo loại dự án, chọn 6 dự án tiêu biểu.
+  - `config/glow.php` — tên, liên hệ, ID dự án tiêu biểu, danh sách khách hàng.
+  - `routes/web.php` — thêm `GET /glow`.
+
+#### Task 2: Giao diện
+- **Thay đổi:**
+  - `resources/views/glow/index.blade.php` — 8 phần: mở đầu, giới thiệu, archive, dự án, studio, dịch vụ, con số, liên hệ.
+  - `resources/views/glow/defs.blade.php` — icon và logo SVG. (`studio.blade.php` là cảnh SVG cũ, không còn dùng từ Task 4.)
+  - `public/css/glow.css`, `public/js/glow.js` — tự chứa, không cần build.
+- **Ghi chú:** không chép code hay ảnh của Topfolio (mẫu Blueshift, ảnh dự án mẫu, ảnh chân dung mẫu, ảnh bàn tay và studio). Nội dung mẫu như "Mình là Khôi", Lumi Bank, Sông Hồng được thay bằng dữ liệu thật.
+
+#### Task 3: Khớp hiệu ứng với trang gốc
+- **Cách làm:** đo trang gốc bằng `getAnimations()` và computed style khi cuộn, rê, bấm, rồi tự viết lại; không chép code.
+- **Thay đổi:**
+  - `public/css/glow.css` — easing chung `cubic-bezier(.16, 1, .3, 1)`; đúng thời lượng, độ trễ và biên độ của phần mở đầu và các vòng lặp; lưới sàn chuyển động; lớp hạt nhiễu; hover của nút, thư mục, dịch vụ, quy trình, email, ô liên hệ.
+  - `public/js/glow.js` — con trỏ riêng (chấm và vòng đuổi theo), ảnh xem nhanh khi rê hàng dịch vụ, ảnh chân dung nghiêng 3D, parallax sao và mũi tên, khung Studio mở bằng `clip-path`, ảnh dự án mờ chồng, tab chuyên môn đổi khi rê chuột, chép email được cả trên `http://`.
+  - `resources/views/glow/index.blade.php` — thêm lớp con trỏ, hạt nhiễu, ảnh xem nhanh; độ trễ hiện dần `--d` từng khối.
+- **Cố ý khác bản gốc:** nền mờ sau header khi cuộn (dễ đọc hơn); chế độ giảm chuyển động tắt hết animation và dùng con trỏ thường; hình SVG tự vẽ nên hình dáng khác. Thanh mờ ở mép trên phần mở đầu của bản gốc gần như nằm ngoài khung nhìn nên không dựng.
+
+#### Task 4: Dùng hình 3D gốc của mẫu Blueshift
+- **Lý do:** người dùng xác nhận đã xin phép dùng các hình có sẵn; thay cho ghi chú "không chép ảnh" ở Task 2 (chỉ với 9 hình dưới đây).
+- **Thay đổi:**
+  - `public/img/glow/` — 9 file WebP lấy từ trang Topfolio, thu về cỡ hiển thị: sao, con trỏ, vòng chrome, viên nang, thư mục trước và sau, bàn tay, cảnh studio, con trỏ pixel.
+  - `resources/views/glow/index.blade.php` — đổi `svg` sang `img`, giữ `data-depth` và `data-speed`.
+  - `public/css/glow.css` — sửa selector `svg` thành `img`; bỏ `.key`, thêm `.touch__hand`; vòng `pulse` canh theo ô kính trong ảnh.
+  - `resources/views/glow/defs.blade.php` — xóa 6 symbol và gradient không còn dùng.
+
+### Vấn đề còn tồn đọng
+- Email, số điện thoại và thành phố lấy theo trang Topfolio, đang khác với phần Settings trong admin.
+- Chưa có link Behance (`config/glow.php` để trống nên nút tự ẩn).
+- `/glow` chỉ có tiếng Việt và đang `noindex`.
+- `tests/Feature/ExampleTest` lỗi từ trước vì database test chưa chạy migration.
+
+### File liên quan
+- `config/glow.php`, `resources/views/glow/`, `public/css/glow.css`, `public/js/glow.js`
+
+---
+
+## [2026-12-24] — Giao diện portfolio mới "Sân khấu" (`/stage`)
+
+### Mục tiêu
+Dựng giao diện portfolio mới, lấy cảm hứng chung từ một mẫu tối nhiều chuyển động nhưng là thiết kế gốc (tên, màu, hình, bố cục riêng). Trang chủ `/` giữ nguyên để so sánh.
+
+### Changelog chi tiết theo task
+
+#### Task 1: Dữ liệu và route
+- **Thay đổi:**
+  - `app/Http/Controllers/HomeController.php` — tách `portfolioData()` dùng chung, thêm `stage()`.
+  - `routes/web.php` — thêm `GET /stage`.
+  - `lang/vi.json` — thêm 16 chuỗi dịch.
+
+#### Task 2: Giao diện
+- **Thay đổi:**
+  - `resources/views/stage/index.blade.php` — hero đèn sân khấu, bảng dự án (lọc theo loại, xem trước, hộp chi tiết), giới thiệu, dịch vụ, hành trình, công cụ, liên hệ.
+  - `public/css/stage.css`, `public/js/stage.js` — độc lập với template cũ, không cần build.
+  - `public/img/stage/avatar.webp` — bản nén ~65KB của avatar gốc ~13MB. Nếu đổi avatar trong admin, trang tự dùng ảnh mới.
+- **Ghi chú:** font tải từ Google Fonts; có hỗ trợ `prefers-reduced-motion`.
+
+### Vấn đề còn tồn đọng
+- `/stage` đang có `noindex`; cần bỏ khi thay trang chủ.
+
+### File liên quan
+- `resources/views/stage/index.blade.php`, `public/css/stage.css`, `public/js/stage.js`
+
+---
+
+## [2026-08-21] — Thêm trang chuẩn hóa bài viết SEO (`/seo`)
+
+### Mục tiêu
+Dựng một công cụ ẩn thứ hai (sau `/qr`) để định dạng bài viết chuẩn SEO: dọn HTML rác khi dán từ Word/Google Docs, chấm điểm on-page, xem trước SERP và xuất HTML/Markdown/meta/JSON-LD. Toàn bộ xử lý phía client, không gửi nội dung về server.
+
+### Changelog chi tiết theo task
+
+#### Task 1: Route + controller theo đúng khuôn mẫu `/qr`
+- **Mô tả:** trang standalone, không link từ nav portfolio, có `meta robots noindex`.
+- **Thay đổi:**
+  - `app/Http/Controllers/SeoController.php` — controller mỏng chỉ trả view (giống `QrController`).
+  - `routes/web.php` — thêm `Route::get('/seo', ...)->name('seo')` kèm ghi chú “unlisted”.
+
+#### Task 2: Giao diện (Blade + CSS)
+- **Mô tả:** layout 2 cột — trái là nhập liệu (meta → soạn thảo → xuất), phải là bảng phân tích dính (sticky).
+- **Thay đổi:**
+  - `resources/views/seo/index.blade.php` — 3 card bên trái (từ khóa & meta / nội dung có toolbar + `contenteditable` + textarea mã nguồn / kết quả xuất có 6 tab); 4 card bên phải (vòng điểm SVG, SERP preview, checklist, thống kê).
+  - `public/css/seo.css` — tự chứa hoàn toàn, mắt token `--seo-*` mirror bảng màu portfolio, dark/light qua `[color-scheme]`; chỉ dùng `plugins.css` cho font icon Phosphor. Responsive: 1 cột dưới 1180px, stats 1 cột dưới 640px.
+- **Ghi chú:** không dùng `main.css` để tránh layout cố định của template portfolio — cùng lý do như `qr.css`.
+
+#### Task 3: Bộ dọn định dạng (sanitizer + normalizer)
+- **Mô tả:** phần lõi của công cụ — biến HTML bẩn thành HTML ngữ nghĩa sạch.
+- **Thay đổi:** `public/js/seo.js`
+  - `sanitizeHtml()` — whitelist thẻ/thuộc tính, drop `script/style/iframe/…`, unwrap `span/font/o:p`, `b→strong`, `i→em`, container (`div/section/…`) thì unwrap nếu chứa block, còn lại đổi thành `p`; chặn `javascript:` trong `href/src`.
+  - `normalizeEditor()` — 6 tùy chọn bật/tắt: chuẩn hóa khoảng trắng & dấu câu, xóa đoạn rỗng, đổi dòng “•/-/1.” thành `ul/ol`, nhận diện Markdown, thêm `rel/target` cho link ngoài, gắn `id` cho heading.
+  - `markdownToHtml()` / `htmlToMarkdown()` / `prettyHtml()` — chuyển đổi hai chiều + in đẹp.
+- **Ghi chú:** Word giữ bullet dưới dạng **text thường** (`·&nbsp;&nbsp;Item`). Bản đầu cắt marker trên chuỗi `innerHTML` nên trượt (vì `\u00a0` được serialize thành `&nbsp;`). Đã sửa: `stripLeadingMarker()` gọi `li.normalize()` rồi cắt marker trên **text node** đầu tiên.
+
+#### Task 4: Chấm điểm on-page + thống kê
+- **Mô tả:** 25 mục kiểm tra chia 5 nhóm, mỗi mục có trọng số; điểm = tổng có trọng số (đạt 1 / cảnh báo 0.5 / lỗi 0).
+- **Thay đổi:** `public/js/seo.js` — `analyze()`, `topPhrases()`, `renderScore/renderChecks/renderStats/renderSerp`.
+- **Ghi chú:** so khớp từ khóa **không phân biệt dấu và hoa/thường** (`stripDiacritics` + NFD, riêng đ/Đ map tay). SERP cắt chuỗi theo độ rộng pixel thật đo bằng canvas (580px desktop / 430px mobile cho tiêu đề).
+
+#### Task 5: Xuất kết quả
+- **Thay đổi:** `public/js/seo.js` — `cleanExportHtml/buildToc/buildMeta/buildSchema/currentOutput`; 6 tab (HTML / Markdown / thẻ meta / JSON-LD `BlogPosting` / mục lục / văn bản thuần), nút sao chép + tải file đặt tên theo slug.
+- **Ghi chú:** `buildToc()` gom H3 vào H2 liền trước bằng cấu trúc cây (bản đầu thao tác trực tiếp trên mảng dòng nên vỡ khi bài bắt đầu bằng H3).
+
+#### Task 6: Tài liệu
+- **Thay đổi:** `README.md` — thêm mục “Chuẩn hóa bài viết SEO (trang ẩn)” ngay trước mục cấu hình mail.
+
+### Đã kiểm chứng
+Chạy `php artisan serve` (cổng 8123) và test trên trình duyệt:
+- Dán HTML kiểu Word (`MsoNormal`, `mso-list`, `<o:p>`, `<script>`) → ra HTML sạch, bullet `·` bị cắt, `1.`/`2)` thành `<ol>`, đoạn rỗng biến mất, link ngoài có `rel="noopener noreferrer"`, ảnh thiếu alt bị viền đỏ.
+- Import Markdown qua chế độ mã nguồn → heading/đậm/link/code/list/quote đều đúng, heading có `id`.
+- Cả 6 tab xuất đều sinh nội dung hợp lệ (kể cả mục lục lồng H3).
+- Dark/light toggle, layout 2 cột desktop → 1 cột 375px, không tràn ngang, console không lỗi.
+
+### Vấn đề còn tồn đọng
+- Toolbar soạn thảo dùng `document.execCommand` (đã deprecated nhưng còn chạy ở mọi trình duyệt) — nếu sau này hỏng thì phải thay bằng thao tác Range/Selection thủ công.
+- Chưa có bảng (`table`) trong toolbar; vẫn giữ nguyên nếu dán vào.
+- Độ dễ đọc tính theo độ dài câu trung bình (Flesch không hợp tiếng Việt) — chỉ mang tính tham khảo.
+
+### File liên quan
+- `routes/web.php`
+- `app/Http/Controllers/SeoController.php`
+- `resources/views/seo/index.blade.php`
+- `public/css/seo.css`
+- `public/js/seo.js`
+- `README.md`
+
+---
+
 ## [2026-07-13] — Cải tiến trình tạo mã QR (minh họa kiểu, nền trong suốt, nhiều định dạng, size xuất)
 
 ### Mục tiêu

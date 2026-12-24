@@ -3,6 +3,7 @@
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\QrController;
+use App\Http\Controllers\SeoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -18,3 +19,12 @@ Route::post('/contact', [ContactController::class, 'send'])->name('contact.send'
 // Standalone QR code generator — intentionally NOT linked from the portfolio nav.
 // Reachable only via its direct URL.
 Route::get('/qr', [QrController::class, 'index'])->name('qr');
+
+// Standalone SEO article formatter — also unlisted, reachable only via its URL.
+Route::get('/seo', [SeoController::class, 'index'])->name('seo');
+
+// Giao diện portfolio mới "Sân khấu" — bản xem thử, chưa thay trang chủ.
+Route::get('/stage', [HomeController::class, 'stage'])->name('stage');
+
+// Giao diện "Glow" — dựng theo bố cục nhoclucyfer.topfolio.net, bản xem thử.
+Route::get('/glow', [HomeController::class, 'glow'])->name('glow');
