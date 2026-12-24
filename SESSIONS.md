@@ -59,7 +59,6 @@ Dựng lại https://nhoclucyfer.topfolio.net/ trong Laravel: giữ bố cục, 
 - Email, số điện thoại và thành phố lấy theo trang Topfolio, đang khác với phần Settings trong admin.
 - Chưa có link Behance (`config/glow.php` để trống nên nút tự ẩn).
 - `/glow` chỉ có tiếng Việt và đang `noindex`.
-- `tests/Feature/ExampleTest` lỗi từ trước vì database test chưa chạy migration.
 
 ### File liên quan
 - `config/glow.php`, `resources/views/glow/`, `public/css/glow.css`, `public/js/glow.js`
