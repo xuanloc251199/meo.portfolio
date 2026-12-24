@@ -42,7 +42,7 @@
   <meta property="og:description" content="{{ $me['intro'] }}">
   <meta property="og:image" content="{{ asset('img/og-image.jpg') }}">
   <meta name="theme-color" content="#060b22">
-  <link rel="icon" href="{{ asset('img/favicon/favicon.ico') }}" sizes="any">
+  @include('partials.favicon')
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Inter+Tight:wght@700;800;900&family=JetBrains+Mono:wght@500;600&family=VT323&display=swap">
@@ -59,7 +59,7 @@
   <div class="peek" aria-hidden="true">@foreach ($services as $service)@if ($shot = $featured->values()->get($loop->index % max(1, $total)))<img src="{{ $shot->image_url }}" alt="" loading="lazy">@endif @endforeach</div>
 
   <header class="nav">
-    <a class="logo" href="#top" aria-label="{{ $me['name'] }}, {{ __('back to top') }}"><svg><use href="#s-face"/></svg><b>{{ $me['mark'][0] }}<em>//</em>{{ $me['mark'][1] }}</b></a>
+    <a class="logo" href="#top" aria-label="{{ $me['name'] }}, {{ __('back to top') }}"><svg><use href="#s-cat"/></svg><b>{{ $me['mark'][0] }}<em>//</em>{{ $me['mark'][1] }}</b></a>
     <nav id="menu" aria-label="{{ __('Main menu') }}">
       <ul>
         @foreach ($nav as $id => $label)
@@ -79,7 +79,7 @@
       <h1 aria-label="Design beyond the screen.">
         <span class="row row--1">{!! $split('Design', 'chrome') !!}</span>
         <span class="row row--2">
-          <span class="who" aria-hidden="true"><svg><use href="#s-face"/></svg><span>{{ $me['name'] }}<em>{{ $me['role'] }}</em></span></span>
+          <span class="who" aria-hidden="true"><svg><use href="#s-cat"/></svg><span>{{ $me['name'] }}<em>{{ $me['role'] }}</em></span></span>
           <span class="pill" aria-hidden="true">beyond</span>
         </span>
         <span class="row row--3"><img class="pixel" src="{{ asset('img/glow/pixel-cursor.webp') }}" alt="" width="400" height="400" aria-hidden="true">{!! $split('The', 'chrome') !!} {!! $split('screen', 'chrome', 4) !!}<span class="dot" style="--i:10" aria-hidden="true">.</span></span>

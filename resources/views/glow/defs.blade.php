@@ -11,13 +11,13 @@
       }
       return $out;
   };
-  $face = ['..bbbb..', '.bwwwwb.', 'bwkwwkwb', 'bwwwwwwb', 'bwkwwkwb', 'bwwkkwwb', '.bwwwwb.', '..bbbb..'];
   $arrow = ['w..........', 'ww.........', 'www........', 'wwww.......', 'wwwww......', 'wwwwww.....', 'wwwwwww....', 'wwwwwwww...', 'wwwwwwwww..', 'wwwwwwwwww.', 'wwwwww.....', 'www.www....', 'ww..www....', 'w....www...', '.....www...'];
 @endphp
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
 
-    <symbol id="s-face" viewBox="-.5 -.5 9 9" shape-rendering="crispEdges">{!! $pixels($face, ['b' => '#1257ff', 'w' => '#f4f8ff', 'k' => '#0a1a5c']) !!}</symbol>
+    <linearGradient id="g-cat" gradientUnits="userSpaceOnUse" x1="10" y1="75" x2="75" y2="10"><stop offset="0" stop-color="#3d7bff"/><stop offset="1" stop-color="#8fe9ff"/></linearGradient>
+    <symbol id="s-cat" viewBox="0 0 85 85"><g fill="url(#g-cat)">@include('partials.cat-path')</g></symbol>
 
     @foreach ([
       'camera' => '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',

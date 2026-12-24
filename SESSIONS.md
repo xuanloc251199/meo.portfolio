@@ -50,6 +50,11 @@ Dựng lại https://nhoclucyfer.topfolio.net/ trong Laravel: giữ bố cục, 
 - `ContactController` — ở production mà `MAIL_MAILER` là `log`/`array` thì trả 503 thay vì báo đã gửi. `public/js/app.js` (`/classic`) hiện thông báo khi gửi hỏng.
 - **Còn lại:** cần cấu hình SMTP trong `.env` trên host để thư đến hộp thư.
 
+#### Task 7: Dùng lại logo mèo và favicon mèo
+- `resources/views/partials/cat-path.blade.php` — nét logo mèo, dùng chung cho `/classic` và trang chủ (`#s-cat` thay `#s-face`, màu xanh theo giao diện Glow).
+- `resources/views/partials/favicon.blade.php` — favicon, apple-touch-icon và manifest cho mọi trang, gồm cả `/admin`; xóa `icon.svg`.
+- `public/img/favicon/` — manifest mang tên Mai Xuân Lộc; `apple-touch-icon.png` có nền trắng vì iOS tô nền trong suốt thành đen. `public/favicon.ico` trước đây là file rỗng.
+
 ### Vấn đề còn tồn đọng
 - Email, số điện thoại và thành phố lấy theo trang Topfolio, đang khác với phần Settings trong admin.
 - Chưa có link Behance (`config/glow.php` để trống nên nút tự ẩn).

@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Trình tạo mã QR miễn phí: URL, WiFi, vCard, Email, SMS... Tùy chỉnh màu sắc, logo, kiểu chấm và tải về PNG/JPG/WEBP/SVG.">
-  <link rel="icon" href="{{ asset('img/favicon/favicon.ico') }}" sizes="any">
-  <link rel="icon" href="{{ asset('img/favicon/icon.svg') }}" type="image/svg+xml">
+  @include('partials.favicon')
   <!-- Phosphor icon font lives in plugins.css -->
   <link rel="stylesheet" href="{{ asset('css/plugins.css') }}">
   <link rel="stylesheet" href="{{ asset('css/qr.css') }}">

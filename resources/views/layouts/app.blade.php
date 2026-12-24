@@ -18,10 +18,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
     <!-- Template Favicon & Icons Start -->
-    <link rel="icon" href="{{ asset('img/favicon/favicon.ico') }}" sizes="any">
-    <link rel="icon" href="{{ asset('img/favicon/icon.svg') }}" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{{ asset('img/favicon/apple-touch-icon.png') }}">
-    <link rel="manifest" href="{{ asset('img/favicon/manifest.webmanifest') }}">
+    @include('partials.favicon')
     <!-- Template Favicon & Icons End -->
 
     <!-- Facebook Metadata Start -->

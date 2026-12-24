@@ -17,7 +17,7 @@
   <meta name="description" content="{{ \Illuminate\Support\Str::limit($s('about_text'), 155) }}">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#1a0f1c">
-  <link rel="icon" href="{{ asset('img/favicon/favicon.ico') }}" sizes="any">
+  @include('partials.favicon')
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">

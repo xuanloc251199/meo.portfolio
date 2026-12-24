@@ -71,7 +71,7 @@ h2 { font: 900 clamp(48px, 8.2vw, 118px)/.86 var(--display); letter-spacing: -.0
 .is-scrolled .nav { height: 76px; padding-block: 11px; }
 .is-scrolled .nav::before { opacity: 1; }
 .logo { display: flex; align-items: center; gap: 12px; justify-self: start; min-height: 44px; }
-.logo svg { width: 34px; height: 34px; filter: drop-shadow(0 0 9px rgba(18, 87, 255, .8)); }
+.logo svg { width: 42px; height: 42px; filter: drop-shadow(0 0 9px rgba(18, 87, 255, .8)); }
 .logo b { font: 700 15px/1 var(--pixel); letter-spacing: .06em; }
 .logo em { color: var(--cyan); }
 .nav ul { display: flex; gap: 4px; padding: 5px; border-radius: 18px; border: 1px solid rgba(199, 213, 240, .15); background: rgba(130, 155, 215, .1); backdrop-filter: blur(16px); }
@@ -111,7 +111,7 @@ h1 .chrome { filter: drop-shadow(0 8px 26px rgba(18, 87, 255, .5)); }
 .row--3 .w + .w { margin-left: .16em; }
 .dot { color: var(--cyan); text-shadow: 0 0 30px rgba(24, 213, 255, .8); }
 .who { display: flex; align-items: center; gap: 14px; font: 600 13px/1.25 var(--mono); letter-spacing: .02em; text-transform: none; color: #c7d5f0; white-space: nowrap; }
-.who svg { width: 48px; height: 48px; filter: drop-shadow(0 0 12px rgba(18, 87, 255, .9)); animation: bob 4s infinite ease-in-out; }
+.who svg { width: 60px; height: 60px; filter: drop-shadow(0 0 12px rgba(18, 87, 255, .9)); animation: bob 4s infinite ease-in-out; }
 .who em { display: block; color: var(--cyan); text-transform: lowercase; }
 .pill { position: relative; font: 700 clamp(66px, min(8.2vw, 11.25vh), 118px)/1 var(--pixel); letter-spacing: .01em; text-transform: none; color: #dff6ff; text-shadow: 0 0 14px rgba(24, 213, 255, .95), 0 0 40px rgba(18, 120, 255, .8); padding: .08em .49em; border-radius: 999px; border: 2px solid rgba(170, 215, 255, .7); background: linear-gradient(180deg, rgba(150, 170, 235, .42), rgba(20, 70, 190, .5) 48%, rgba(20, 150, 225, .75)); box-shadow: 0 18px 60px rgba(10, 80, 255, .5), inset 0 -10px 26px rgba(24, 213, 255, .35), inset 0 2px 6px rgba(255, 255, 255, .5); }
 .pill::before { content: ""; position: absolute; left: 5%; top: 8%; width: 65%; height: 26%; border-radius: 99px; background: linear-gradient(90deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .42)); }
