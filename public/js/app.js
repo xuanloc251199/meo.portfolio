@@ -320,6 +320,8 @@ $(function() {
         $('.contact').find('.form').delay(300).removeClass('is-hidden');
 				th.trigger("reset");
 			}, 5000);
+		}).fail(function() {
+			alert(document.documentElement.lang === 'vi' ? 'Tin nhắn chưa gửi được. Bạn liên hệ trực tiếp qua email nhé.' : 'Message not sent. Please email me directly.');
 		});
 		return false;
 	});

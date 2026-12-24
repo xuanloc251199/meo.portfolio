@@ -26,6 +26,12 @@ class HomeController extends Controller
     /** Trang chủ, giao diện "Glow" — dựng theo bố cục trang nhoclucyfer.topfolio.net. */
     public function glow()
     {
+        // Khách chưa chọn ngôn ngữ thì xem tiếng Việt.
+        if (! session()->has('locale')) {
+            app()->setLocale('vi');
+        }
+
+        $me = collect(config('glow'))->map(fn ($v) => is_array($v) && isset($v['vi']) ? ($v[app()->getLocale()] ?? $v['vi']) : $v)->all();
         $data = $this->portfolioData();
         $ids = config('glow.featured', []);
         $featured = $data['projects']->whereIn('id', $ids)->sortBy(fn ($p) => array_search($p->id, $ids))->values();
@@ -41,7 +47,7 @@ class HomeController extends Controller
                 ->take(6);
         }
 
-        return view('glow.index', $data + ['folders' => $folders->take(4), 'featured' => $featured, 'me' => config('glow')]);
+        return view('glow.index', $data + ['folders' => $folders->take(4), 'featured' => $featured, 'me' => $me]);
     }
 
     private function portfolioData(): array

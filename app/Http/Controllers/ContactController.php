@@ -18,6 +18,11 @@ class ContactController extends Controller
             'message' => ['required', 'string', 'max:5000'],
         ]);
 
+        // Chưa cấu hình SMTP thì thư chỉ nằm trong log: báo lỗi thay vì báo đã gửi.
+        if (app()->isProduction() && in_array(config('mail.default'), ['log', 'array'], true)) {
+            return response()->json(['ok' => false], 503);
+        }
+
         Mail::to(config('portfolio.contact_to'))->send(new ContactMessage($data));
 
         return response()->json(['ok' => true]);

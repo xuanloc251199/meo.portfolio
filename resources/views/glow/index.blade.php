@@ -20,7 +20,8 @@
       })->join(' ');
   };
 
-  $nav = ['top' => 'Trang chủ', 'about' => 'Giới thiệu', 'archive' => 'Archive', 'work' => 'Dự án', 'studio' => 'Studio', 'contact' => 'Liên hệ'];
+  $nav = ['top' => __('Home'), 'about' => __('About'), 'archive' => 'Archive', 'work' => __('Projects'), 'studio' => 'Studio', 'contact' => __('Contact')];
+  $other = app()->getLocale() === 'vi' ? 'en' : 'vi';
   $icons = ['camera', 'pen', 'play', 'screen', 'spark'];
   $folderNames = ['design' => 'Design & Brand', 'photography' => 'Photography', 'video' => 'Video', 'web' => 'Web / UI', 'app' => 'App', 'uiux' => 'UI / UX'];
   $tints = ['#1257ff', '#6b4dff', '#0a7bff', '#12b5d8', '#4a3dff', '#1257ff'];
@@ -28,7 +29,7 @@
   $total = $featured->count();
 @endphp
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="{{ app()->getLocale() }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -50,31 +51,31 @@
 </head>
 <body>
   @include('glow.defs')
-  <a class="skip" href="#about">Bỏ qua phần mở đầu</a>
+  <a class="skip" href="#about">{{ __('Skip the intro') }}</a>
   <div class="progress" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="cur off" aria-hidden="true"></div>
-  <div class="ring off" aria-hidden="true"><span>XEM</span></div>
+  <div class="ring off" aria-hidden="true"><span>{{ __('VIEW') }}</span></div>
   <div class="peek" aria-hidden="true">@foreach ($services as $service)@if ($shot = $featured->values()->get($loop->index % max(1, $total)))<img src="{{ $shot->image_url }}" alt="" loading="lazy">@endif @endforeach</div>
 
   <header class="nav">
-    <a class="logo" href="#top" aria-label="{{ $me['name'] }}, về đầu trang"><svg><use href="#s-face"/></svg><b>{{ $me['mark'][0] }}<em>//</em>{{ $me['mark'][1] }}</b></a>
-    <nav id="menu" aria-label="Menu chính">
+    <a class="logo" href="#top" aria-label="{{ $me['name'] }}, {{ __('back to top') }}"><svg><use href="#s-face"/></svg><b>{{ $me['mark'][0] }}<em>//</em>{{ $me['mark'][1] }}</b></a>
+    <nav id="menu" aria-label="{{ __('Main menu') }}">
       <ul>
         @foreach ($nav as $id => $label)
           <li><a href="#{{ $id }}"><small>{{ $n($loop->iteration) }}</small>{{ $label }}</a></li>
         @endforeach
       </ul>
     </nav>
-    <div class="nav__status"><span>{{ $me['city'] }}</span><span class="live">{{ $me['status'] }}</span></div>
-    <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Mở menu"><i></i><i></i><i></i></button>
+    <div class="nav__status"><span>{{ $me['city'] }}</span><span class="live">{{ $me['status'] }}</span><a class="lang" href="{{ route('lang.switch', $other) }}" lang="{{ $other }}" hreflang="{{ $other }}" aria-label="{{ $other === 'en' ? 'Switch to English' : 'Chuyển sang tiếng Việt' }}">{{ Str::upper($other) }}</a></div>
+    <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="{{ __('Open menu') }}" data-open="{{ __('Open menu') }}" data-close="{{ __('Close menu') }}"><i></i><i></i><i></i></button>
   </header>
 
   <main>
     <section class="hero" id="top">
       <div class="hero__bg" aria-hidden="true"><i class="glow"></i><i class="violet"></i><i class="cyan"></i><i class="beam"></i><i class="grid"></i><i class="square" data-depth style="--depth:49"></i><i class="letter" data-depth style="--depth:58">X</i></div>
       <p class="meta meta--l">[ 01 ] Portfolio <b>{{ $year }}</b><br>{{ $me['role'] }}</p>
-      <p class="meta meta--r">{{ $me['coords'] }}<br>Ver. <b>Glow//{{ $year }}</b> — {{ $achievements->firstWhere('label', 'Years of experience')?->number ?? '' }} năm kinh nghiệm</p>
+      <p class="meta meta--r">{{ $me['coords'] }}<br>Ver. <b>Glow//{{ $year }}</b> — {{ $achievements->firstWhere('label', 'Years of experience')?->number ?? '' }} {{ __('years of experience') }}</p>
       <h1 aria-label="Design beyond the screen.">
         <span class="row row--1">{!! $split('Design', 'chrome') !!}</span>
         <span class="row row--2">
@@ -88,27 +89,27 @@
       <div class="obj obj--ring" data-depth style="--depth:32" aria-hidden="true"><img src="{{ asset('img/glow/chrome-liquid.webp') }}" alt="" width="640" height="640"></div>
       <div class="hero__cta">
         <p><b>{{ $me['name'] }}</b> — {{ $me['intro'] }}</p>
-        <div><a class="btn btn--blue" href="#work">Xem dự án <svg><use href="#i-arrow"/></svg></a><a class="btn" href="#contact">Liên hệ</a></div>
+        <div><a class="btn btn--blue" href="#work">{{ __('See projects') }} <svg><use href="#i-arrow"/></svg></a><a class="btn" href="#contact">{{ __('Contact') }}</a></div>
       </div>
       <div class="hero__foot">
         <ul>@foreach ($services as $service)<li>{{ $service->title }}</li>@endforeach</ul>
-        <a href="#about">Cuộn xuống</a>
+        <a href="#about">{{ __('Scroll down') }}</a>
       </div>
     </section>
 
     <section class="about" id="about">
       <div class="wrap about__grid">
         <div class="frame reveal reveal--left">
-          <div class="portrait"><img src="{{ $avatarUrl }}" alt="Chân dung {{ $me['name'] }}" width="1000" height="1000" loading="lazy">
+          <div class="portrait"><img src="{{ $avatarUrl }}" alt="{{ __('Portrait of') }} {{ $me['name'] }}" width="1000" height="1000" loading="lazy">
             <span class="tag tag--tl">{{ $me['name'] }}<b>● Rec</b></span><span class="tag tag--br">{{ $me['city'] }} — {{ $year }}</span></div>
           <img class="frame__star" src="{{ asset('img/glow/glass-star.webp') }}" alt="" width="400" height="400" loading="lazy" data-speed="-.12" aria-hidden="true">
           <img class="frame__cursor" src="{{ asset('img/glow/glass-cursor.webp') }}" alt="" width="460" height="460" loading="lazy" data-speed=".18" aria-hidden="true">
         </div>
         <div>
-          <p class="eyebrow reveal">[ 02 ] Giới thiệu — <b>About</b></p>
+          <p class="eyebrow reveal">[ 02 ] {{ __('Introduction') }} — <b>About</b></p>
           <h2 class="split" aria-label="I design brands that glow — on every screen.">{!! $split('I design brands that') !!} {!! $split('glow', 'is-glow', 17) !!} {!! $split('— on every screen.', '', 21) !!}</h2>
           <p class="lead reveal" style="--d:2">{{ $s('about_text') }}</p>
-          <div class="tabs reveal" style="--d:3" role="tablist" aria-label="Chuyên môn">
+          <div class="tabs reveal" style="--d:3" role="tablist" aria-label="{{ __('Expertise') }}">
             @foreach ($services as $service)
               <button type="button" role="tab" id="tab-{{ $loop->index }}" aria-controls="tabpanel" aria-selected="{{ $loop->first ? 'true' : 'false' }}" tabindex="{{ $loop->first ? 0 : -1 }}" aria-label="{{ $service->tr('title') }}" data-title="{{ $service->tr('title') }}" data-text="{{ $service->tr('description') }}"><span aria-hidden="true">{{ $service->title }}</span><svg aria-hidden="true"><use href="#i-{{ $icons[$loop->index % 5] }}"/></svg></button>
             @endforeach
@@ -126,8 +127,8 @@
       <div class="wrap">
         <p class="eyebrow reveal">[ 03 ] Digital archive</p>
         <h2 class="split" aria-label="Archive">{!! $split('Archive//', 'chrome') !!}</h2>
-        <p class="path reveal" style="--d:2">C:/{{ $me['mark'][1] }}/ARCHIVE · <b>{{ $folders->count() }} thư mục</b> · {{ $folders->flatten()->count() }} dự án · bấm vào một thư mục để mở</p>
-        <div class="folders" role="tablist" aria-label="Thư mục dự án">
+        <p class="path reveal" style="--d:2">C:/{{ $me['mark'][1] }}/ARCHIVE · <b>{{ __(':count folders', ['count' => $folders->count()]) }}</b> · {{ __(':count projects', ['count' => $folders->flatten()->count()]) }} · {{ __('click a folder to open it') }}</p>
+        <div class="folders" role="tablist" aria-label="{{ __('Project folders') }}">
           @foreach ($folders as $type => $items)
             <button type="button" class="folder reveal" style="--d:{{ $loop->index }}" role="tab" id="folder-{{ $type }}" aria-controls="files-{{ $type }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" tabindex="{{ $loop->first ? 0 : -1 }}">
               <img class="folder__back" src="{{ asset('img/glow/folder-back.webp') }}" alt="" width="800" height="667" loading="lazy" aria-hidden="true">
@@ -136,7 +137,7 @@
                 @foreach ([$items->get(1) ?? $items->first(), $items->first()] as $p)<img class="card" src="{{ $p->image_url }}" alt="" loading="lazy">@endforeach
               </span>
               <img class="folder__front" src="{{ asset('img/glow/folder-front.webp') }}" alt="" width="800" height="667" loading="lazy" aria-hidden="true">
-              <span class="folder__label"><i>{{ $n($loop->iteration) }}</i><span><b>{{ $folderNames[$type] ?? $type }}</b><small>{{ $items->count() }} dự án</small></span></span>
+              <span class="folder__label"><i>{{ $n($loop->iteration) }}</i><span><b>{{ $folderNames[$type] ?? $type }}</b><small>{{ trans_choice(':count project|:count projects', $items->count()) }}</small></span></span>
             </button>
           @endforeach
         </div>
@@ -155,9 +156,9 @@
 
     <section class="work" id="work">
       <div class="wrap">
-        <p class="eyebrow reveal">[ 04 ] Dự án tiêu biểu — <b>{{ $n($total) }}</b></p>
+        <p class="eyebrow reveal">[ 04 ] {{ __('Featured projects') }} — <b>{{ $n($total) }}</b></p>
         <h2 class="split" aria-label="Selected works.">{!! $split('Selected works.', 'chrome') !!}</h2>
-        <p class="work__intro reveal" style="--d:2">{{ $total }} dự án chọn từ kho {{ $projects->count() }} dự án, trải đều các mảng thiết kế, hình ảnh, video và web.</p>
+        <p class="work__intro reveal" style="--d:2">{{ __(':total projects picked from a library of :count, across design, photography, video and web.', ['total' => $total, 'count' => $projects->count()]) }}</p>
         <div class="show">
           <div class="show__stage" aria-hidden="true">
             <div class="show__frame">
@@ -177,12 +178,12 @@
                 <p class="item__type">{{ $p->tags->pluck('name')->join(' · ') }}</p>
                 <p class="item__text">{{ $p->tr('description') }}</p>
                 <dl>
-                  <div><dt>Mảng</dt><dd>{{ __($p->type_label) }}</dd></div>
-                  <div><dt>Định dạng</dt><dd>{{ $p->tags->first()?->name ?? '—' }}</dd></div>
-                  <div><dt>Lưu tại</dt><dd>{{ str_contains((string) $p->link, 'github.com') ? 'GitHub' : ($isLink($p->link) ? 'Google Drive' : 'Portfolio') }}</dd></div>
+                  <div><dt>{{ __('Field') }}</dt><dd>{{ __($p->type_label) }}</dd></div>
+                  <div><dt>{{ __('Format') }}</dt><dd>{{ $p->tags->first()?->name ?? '—' }}</dd></div>
+                  <div><dt>{{ __('Hosted on') }}</dt><dd>{{ str_contains((string) $p->link, 'github.com') ? 'GitHub' : ($isLink($p->link) ? 'Google Drive' : 'Portfolio') }}</dd></div>
                 </dl>
                 <ul class="chips">@foreach ($p->tags as $tag)<li>{{ $tag->name }}</li>@endforeach</ul>
-                @if ($isLink($p->link))<a class="btn btn--pill" href="{{ $p->link }}" target="_blank" rel="noopener">Xem chi tiết dự án <i aria-hidden="true">↗</i></a>@endif
+                @if ($isLink($p->link))<a class="btn btn--pill" href="{{ $p->link }}" target="_blank" rel="noopener">{{ __('View project details') }} <i aria-hidden="true">↗</i></a>@endif
               </li>
             @endforeach
           </ol>
@@ -194,13 +195,13 @@
       <div class="studio__box">
         <img class="studio__scene" src="{{ asset('img/glow/studio-workspace.webp') }}" alt="" width="1536" height="1024" loading="lazy" aria-hidden="true">
         <div class="studio__title">
-          <p>[ 05 ] Bên trong studio</p>
+          <p>[ 05 ] {{ __('Inside the studio') }}</p>
           <h2>Next<br>Project.</h2>
           <ul>@foreach ($services as $service)<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ $service->tr('title') }}</li>@endforeach</ul>
         </div>
-        <p class="note note--1 reveal" style="--d:2"><b>Đèn bàn</b>Còn sáng là còn đang làm</p>
+        <p class="note note--1 reveal" style="--d:2"><b>{{ __('Desk lamp') }}</b>{{ __('If it is on, I am working') }}</p>
         <p class="note note--2 reveal" style="--d:3"><b>Laptop</b>{{ $tools->take(4)->pluck('name')->join(' · ') }}</p>
-        <p class="note note--3 reveal" style="--d:4"><b>Chậu cây</b>Góc xanh cho mắt nghỉ</p>
+        <p class="note note--3 reveal" style="--d:4"><b>{{ __('Plant') }}</b>{{ __('A green spot to rest the eyes') }}</p>
       </div>
       <p class="studio__foot"><span>Studio · {{ $me['city'] }}</span><span>{{ $me['status'] }}</span></p>
     </section>
@@ -208,27 +209,27 @@
     <section class="svc" id="services">
       <img class="svc__capsule" src="{{ asset('img/glow/glass-capsule.webp') }}" alt="" width="900" height="300" loading="lazy" aria-hidden="true">
       <div class="wrap">
-        <p class="eyebrow reveal">[ 06 ] Chuyên môn — <b>Services</b></p>
+        <p class="eyebrow reveal">[ 06 ] {{ __('Expertise') }} — <b>Services</b></p>
         <h2 class="split" aria-label="What I do.">{!! $split('What I do.', 'chrome') !!}</h2>
         <ul class="svc__list">
           @foreach ($services as $service)
-            <li class="reveal"><i>{{ $n($loop->iteration) }}</i><h3>{{ $service->title }}<small>{{ $service->tr('title') }}</small></h3><p>{{ $service->tr('description') }}</p><span>{{ $service->tags->first()?->name ?? 'Theo dự án' }}</span><a href="#contact" aria-label="Liên hệ về {{ $service->tr('title') }}"><svg><use href="#i-arrow"/></svg></a></li>
+            <li class="reveal"><i>{{ $n($loop->iteration) }}</i><h3>{{ $service->title }}@if ($service->tr('title') !== $service->title)<small>{{ $service->tr('title') }}</small>@endif</h3><p>{{ $service->tr('description') }}</p><span>{{ $service->tags->first()?->name ?? __('Per project') }}</span><a href="#contact" aria-label="{{ __('Get in touch about') }} {{ $service->tr('title') }}"><svg><use href="#i-arrow"/></svg></a></li>
           @endforeach
         </ul>
         <ol class="steps">
-          @foreach ([['Khám phá', 'Discover', 'Trao đổi về mục tiêu, người xem và những gì bạn đang có sẵn.'], ['Định hướng', 'Define', 'Thống nhất phong cách, phạm vi và thời gian trước khi bắt tay vào làm.'], ['Thiết kế', 'Design', 'Làm bản đầu, nhận góp ý và chỉnh cho tới khi khớp với mục tiêu.'], ['Bàn giao', 'Deliver', 'Gửi file hoàn chỉnh đúng định dạng bạn cần để in, đăng hoặc chạy.']] as [$vi, $en, $text])
-            <li class="reveal" style="--d:{{ $loop->index }}"><i aria-hidden="true"></i><small>{{ $n($loop->iteration) }}</small><h4>{{ $vi }}</h4><em>{{ $en }}</em><p>{{ $text }}</p></li>
+          @foreach (['Discover' => 'We talk through your goals, your audience and what you already have.', 'Define' => 'We agree on style, scope and timing before any work starts.', 'Design' => 'I make a first version, take your feedback and refine it until it meets the goal.', 'Deliver' => 'You get finished files in the formats you need to print, post or run.'] as $step => $text)
+            <li class="reveal" style="--d:{{ $loop->index }}"><i aria-hidden="true"></i><small>{{ $n($loop->iteration) }}</small><h4>{{ __($step) }}</h4>@if (__($step) !== $step)<em>{{ $step }}</em>@endif<p>{{ __($text) }}</p></li>
           @endforeach
         </ol>
       </div>
     </section>
 
-    <section class="nums" aria-label="Con số và khách hàng">
+    <section class="nums" aria-label="{{ __('Numbers and clients') }}">
       <dl class="wrap domes">
         @foreach ($achievements as $a)<div class="reveal" style="--d:{{ $loop->index }}"><dd data-count>{{ $a->number }}</dd><dt>{{ $a->tr('label') }}</dt></div>@endforeach
-        <div class="reveal" style="--d:{{ $achievements->count() }}"><dd data-count>{{ $projects->count() }}</dd><dt>Dự án trong kho</dt></div>
+        <div class="reveal" style="--d:{{ $achievements->count() }}"><dd data-count>{{ $projects->count() }}</dd><dt>{{ __('Projects in the library') }}</dt></div>
       </dl>
-      <p class="nums__cap">Đã đồng hành cùng</p>
+      <p class="nums__cap">{{ __('I have worked with') }}</p>
       <div class="marquee"><div>
         @foreach ([0, 1] as $copy)<ul @if ($copy) aria-hidden="true" @endif>@foreach ($me['partners'] as $partner)<li>{{ $partner }}<svg aria-hidden="true"><use href="#i-spark"/></svg></li>@endforeach</ul>@endforeach
       </div></div>
@@ -237,25 +238,40 @@
     <section class="contact" id="contact">
       <div class="wrap contact__grid">
         <div>
-          <p class="eyebrow reveal">[ 08 ] Liên hệ — <b>Contact</b></p>
+          <p class="eyebrow reveal">[ 08 ] {{ __('Get in touch') }} — <b>Contact</b></p>
           <h2 class="split" aria-label="Let's build something luminous.">{!! $split("Let's build something") !!}<br>{!! $split('luminous.', 'is-pixel', 19) !!}</h2>
-          <p class="lead reveal" style="--d:2">Bạn đang có một thương hiệu, sự kiện hay sản phẩm cần hình ảnh? Nhắn mình vài dòng về ý tưởng, mình sẽ trả lời sớm.</p>
-          <button type="button" class="mail reveal" style="--d:3" data-copy="{{ $me['email'] }}"><span><small>Email · bấm để sao chép</small><b>{{ $me['email'] }}</b></span><i aria-live="polite">COPY</i></button>
+          <p class="lead reveal" style="--d:2">{{ __('Have a brand, an event or a product that needs visuals? Send me a few lines about your idea and I will reply soon.') }}</p>
+          <button type="button" class="mail reveal" style="--d:3" data-copy="{{ $me['email'] }}" data-done="{{ __('COPIED') }}"><span><small>{{ __('Email · click to copy') }}</small><b>{{ $me['email'] }}</b></span><i aria-live="polite">COPY</i></button>
           <div class="links reveal" style="--d:4">
-            <a href="mailto:{{ $me['email'] }}"><svg><use href="#i-chat"/></svg><span>Nhận báo giá</span></a>
-            <a href="{{ $me['zalo'] }}" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span>Nhắn Zalo</span></a>
-            <a href="tel:{{ $me['phone_tel'] }}"><svg><use href="#i-phone"/></svg><span>Gọi điện · {{ $me['phone'] }}</span></a>
+            <a href="#write"><svg><use href="#i-chat"/></svg><span>{{ __('Get a quote') }}</span></a>
+            <a href="{{ $me['zalo'] }}" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span>{{ __('Message on Zalo') }}</span></a>
+            <a href="tel:{{ $me['phone_tel'] }}"><svg><use href="#i-phone"/></svg><span>{{ __('Call') }} · {{ $me['phone'] }}</span></a>
             @if ($me['behance'])<a href="{{ $me['behance'] }}" target="_blank" rel="noopener"><svg><use href="#i-be"/></svg><span>Behance</span></a>@endif
             @if ($isLink($instagram))<a href="{{ $instagram }}" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg><span>Instagram</span></a>@endif
             @if ($isLink($facebook))<a href="{{ $facebook }}" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><span>Facebook</span></a>@endif
           </div>
-          <dl class="facts reveal" style="--d:5"><div><dt>Điện thoại / Zalo</dt><dd>{{ $me['phone'] }}</dd></div><div><dt>Nơi làm việc</dt><dd>{{ $me['city'] }}</dd></div><div><dt>Nhận dự án</dt><dd>{{ $me['status'] }}</dd></div></dl>
+          <dl class="facts reveal" style="--d:5"><div><dt>{{ __('Phone / Zalo') }}</dt><dd>{{ $me['phone'] }}</dd></div><div><dt>{{ __('Based in') }}</dt><dd>{{ $me['city'] }}</dd></div><div><dt>{{ __('Availability') }}</dt><dd>{{ $me['status'] }}</dd></div></dl>
         </div>
-        <a class="touch reveal reveal--zoom" href="mailto:{{ $me['email'] }}" aria-label="Gửi email để bắt đầu dự án">
-          <span class="touch__box"><img class="touch__hand" src="{{ asset('img/glow/hand-touch.webp') }}" alt="" width="898" height="1122" loading="lazy"><i class="pulse"></i><i class="pulse"></i><span>Touch to start<br>— Dự án tiếp theo của bạn</span></span>
+        <a class="touch reveal reveal--zoom" href="mailto:{{ $me['email'] }}" aria-label="{{ __('Send an email to start a project') }}">
+          <span class="touch__box"><img class="touch__hand" src="{{ asset('img/glow/hand-touch.webp') }}" alt="" width="898" height="1122" loading="lazy"><i class="pulse"></i><i class="pulse"></i><span>Touch to start<br>— {{ __('Your next project') }}</span></span>
           <img class="touch__star" src="{{ asset('img/glow/glass-star.webp') }}" alt="" width="400" height="400" loading="lazy" aria-hidden="true">
         </a>
       </div>
+      <form class="wrap write reveal" id="write" action="{{ route('contact.send') }}" method="POST"
+        data-sending="{{ __('Sending…') }}"
+        data-ok="{{ __("Thanks for your message. I'll get back as soon as possible.") }}"
+        data-invalid="{{ __('Please check the highlighted fields.') }}"
+        data-error="{{ __('Message not sent yet.') }}"
+        data-mail="{{ __('Send it by email instead') }}" data-to="{{ $me['email'] }}">
+        @csrf
+        <h3>{{ __('Tell me about your project') }}</h3>
+        <label>{{ __('Your Name*') }}<input name="name" autocomplete="name" maxlength="255" required></label>
+        <label>{{ __('Company Name') }}<input name="company" autocomplete="organization" maxlength="255"></label>
+        <label>{{ __('Email address*') }}<input type="email" name="email" autocomplete="email" maxlength="255" required></label>
+        <label>{{ __('Phone Number*') }}<input type="tel" name="phone" autocomplete="tel" maxlength="50" required></label>
+        <label class="wide">{{ __('A Few Words*') }}<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+        <div class="wide write__end"><button class="btn btn--blue" type="submit">{{ __('Send Message') }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></button><p class="write__status" role="status"></p></div>
+      </form>
     </section>
   </main>
 
@@ -263,7 +279,7 @@
     <div class="wrap">
       <p class="foot__name" aria-hidden="true">{{ $me['name'] }}</p>
       <div><span>© {{ $year }} {{ $me['name'] }} · Design beyond the screen</span>
-        <nav aria-label="Liên kết cuối trang">@foreach (array_slice($nav, 1) as $id => $label)<a href="#{{ $id }}">{{ $label }}</a>@endforeach<a href="#top">Lên đầu trang ↑</a></nav></div>
+        <nav aria-label="{{ __('Footer links') }}">@foreach (array_slice($nav, 1) as $id => $label)<a href="#{{ $id }}">{{ $label }}</a>@endforeach<a href="#top">{{ __('Back to top ↑') }}</a></nav></div>
     </div>
   </footer>
 

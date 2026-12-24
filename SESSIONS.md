@@ -43,7 +43,12 @@ Dựng lại https://nhoclucyfer.topfolio.net/ trong Laravel: giữ bố cục, 
 #### Task 5: Đưa giao diện Glow lên trang chủ
 - `routes/web.php` — `/` dùng `glow()`, `/glow` chuyển hướng 301 về `/`, trang cũ ở `/classic` (gắn `noindex`).
 - `resources/views/glow/index.blade.php` — bỏ `noindex`, thêm canonical và thẻ Open Graph.
-- **Ghi chú:** trang chủ mới chỉ có tiếng Việt và liên hệ qua email; bản EN/VI và biểu mẫu liên hệ còn ở `/classic`.
+
+#### Task 6: Tiếng Anh và biểu mẫu liên hệ cho trang chủ
+- `resources/views/glow/index.blade.php`, `lang/vi.json`, `config/glow.php` — chữ đi qua `__()`, nút đổi EN/VI trên thanh điều hướng; khách mới xem tiếng Việt.
+- `public/js/glow.js`, `public/css/glow.css` — biểu mẫu `#write`, báo lỗi từng ô; gửi hỏng thì mời gửi qua email với nội dung đã soạn.
+- `ContactController` — ở production mà `MAIL_MAILER` là `log`/`array` thì trả 503 thay vì báo đã gửi. `public/js/app.js` (`/classic`) hiện thông báo khi gửi hỏng.
+- **Còn lại:** cần cấu hình SMTP trong `.env` trên host để thư đến hộp thư.
 
 ### Vấn đề còn tồn đọng
 - Email, số điện thoại và thành phố lấy theo trang Topfolio, đang khác với phần Settings trong admin.

@@ -1,4 +1,4 @@
-/* Tương tác của giao diện "Glow" (/glow). Không cần thư viện ngoài. */
+/* Tương tác của trang chủ, giao diện "Glow". Không cần thư viện ngoài. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -172,7 +172,7 @@
   const toggle = (open) => {
     menu.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', open);
-    burger.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+    burger.setAttribute('aria-label', open ? burger.dataset.close : burger.dataset.open);
   };
   burger.addEventListener('click', () => toggle(!menu.classList.contains('open')));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggle(false); });
@@ -199,12 +199,51 @@
     try {
       if (navigator.clipboard) await navigator.clipboard.writeText(mail.dataset.copy);
       else if (!copyOld(mail.dataset.copy)) throw new Error('copy');
-      mark.textContent = 'ĐÃ CHÉP';
+      mark.textContent = mail.dataset.done;
       mail.classList.add('done');
     } catch {
       location.href = 'mailto:' + mail.dataset.copy;
       return;
     }
     setTimeout(() => { mark.textContent = 'COPY'; mail.classList.remove('done'); }, 1800);
+  });
+
+  // Biểu mẫu liên hệ. Máy chủ chưa gửi được thì mời gửi qua email với nội dung đã soạn.
+  const form = $('.write');
+  const note = $('.write__status', form);
+  form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const send = $('button', form);
+    const data = new FormData(form);
+    send.disabled = true;
+    note.className = 'write__status';
+    note.textContent = form.dataset.sending;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (res.status === 422) {
+        const { errors } = await res.json();
+        const bad = Object.keys(errors).map((k) => form.elements[k]).filter(Boolean);
+        bad.forEach((el) => el.setAttribute('aria-invalid', 'true'));
+        note.classList.add('bad');
+        note.textContent = form.dataset.invalid;
+        bad[0]?.focus();
+        return;
+      }
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      $$('[aria-invalid]', form).forEach((el) => el.removeAttribute('aria-invalid'));
+      note.classList.add('ok');
+      note.textContent = form.dataset.ok;
+    } catch {
+      const body = ['name', 'company', 'email', 'phone', 'message'].map((k) => data.get(k)).filter(Boolean).join('\n');
+      const link = document.createElement('a');
+      link.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Portfolio — ' + data.get('name'))}&body=${encodeURIComponent(body)}`;
+      link.textContent = form.dataset.mail;
+      note.classList.add('bad');
+      note.replaceChildren(form.dataset.error + ' ', link);
+    } finally {
+      send.disabled = false;
+    }
   });
 })();
