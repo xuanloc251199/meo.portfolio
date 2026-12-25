@@ -9,7 +9,10 @@
   @include('partials.favicon')
   <!-- Phosphor icon font lives in plugins.css -->
   <link rel="stylesheet" href="{{ asset('css/plugins.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/seo.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter+Tight:wght@800;900&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ asset('css/seo.css') }}?v={{ filemtime(public_path('css/seo.css')) }}">
   <script>
     // Apply saved theme before paint to avoid a flash (same key as the portfolio).
     (function () {
@@ -23,12 +26,13 @@
   <div class="seop">
 
     <header class="seop__header">
-      <div class="seop__brand">
-        <span class="seop__logo"><i class="ph-bold ph-article-medium"></i></span>
-        <span>Chuẩn hóa bài viết SEO
-          <small>dọn định dạng · chấm điểm on-page · xuất HTML / Markdown / meta / schema</small>
-        </span>
-      </div>
+      <a class="seop__home" href="{{ route('home') }}" aria-label="Xuan Loc, về trang chủ">
+        <svg viewBox="0 0 85 85" aria-hidden="true">
+          <defs><linearGradient id="g-cat" gradientUnits="userSpaceOnUse" x1="10" y1="75" x2="75" y2="10"><stop class="seop__cat-1" offset="0"/><stop class="seop__cat-2" offset="1"/></linearGradient></defs>
+          <g fill="url(#g-cat)">@include('partials.cat-path')</g>
+        </svg>
+        <span>{{ config('glow.mark.0') }}<em>//</em>{{ config('glow.mark.1') }}</span>
+      </a>
       <div class="seop__tools">
         <button id="seo-reset" class="seop__icon-btn" type="button" title="Xóa toàn bộ và bắt đầu lại" aria-label="Xóa toàn bộ">
           <i class="ph-bold ph-trash"></i>
@@ -38,6 +42,11 @@
         </button>
       </div>
     </header>
+
+    <div class="seop__intro">
+      <h1>Chuẩn hóa bài viết SEO</h1>
+      <p>dọn định dạng · chấm điểm on-page · xuất HTML / Markdown / meta / schema</p>
+    </div>
 
     <main class="seop__main">
 
@@ -150,7 +159,7 @@
                data-placeholder="Dán bài viết từ Word / Google Docs / Markdown vào đây — định dạng thừa sẽ được dọn tự động."></div>
 
           <textarea class="textarea" id="seo-source" hidden spellcheck="false"
-                    style="min-height:42rem;border-radius:0 0 1.4rem 1.4rem;font-family:'SFMono-Regular',Consolas,monospace;font-size:1.35rem"
+                    style="min-height:42rem;border-radius:0 0 1.4rem 1.4rem;font-family:var(--seo-mono);font-size:1.35rem"
                     placeholder="Dán HTML hoặc Markdown vào đây, rồi bấm lại nút mã nguồn để chuyển thành bài viết đã dọn."></textarea>
 
           <div class="editor-meta">

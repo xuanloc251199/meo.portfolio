@@ -9,7 +9,10 @@
   @include('partials.favicon')
   <!-- Phosphor icon font lives in plugins.css -->
   <link rel="stylesheet" href="{{ asset('css/plugins.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/qr.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter+Tight:wght@800;900&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ asset('css/qr.css') }}?v={{ filemtime(public_path('css/qr.css')) }}">
   <script>
     // Apply saved theme before paint to avoid a flash (same key as the portfolio).
     (function () {
@@ -23,16 +26,22 @@
   <div class="qrp">
 
     <header class="qrp__header">
-      <div class="qrp__brand">
-        <span class="qrp__logo"><i class="ph-bold ph-qr-code"></i></span>
-        <span>Tạo mã QR
-          <small>miễn phí · tùy chỉnh · tải PNG/JPG/WEBP/SVG</small>
-        </span>
-      </div>
+      <a class="qrp__home" href="{{ route('home') }}" aria-label="Xuan Loc, về trang chủ">
+        <svg viewBox="0 0 85 85" aria-hidden="true">
+          <defs><linearGradient id="g-cat" gradientUnits="userSpaceOnUse" x1="10" y1="75" x2="75" y2="10"><stop class="qrp__cat-1" offset="0"/><stop class="qrp__cat-2" offset="1"/></linearGradient></defs>
+          <g fill="url(#g-cat)">@include('partials.cat-path')</g>
+        </svg>
+        <span>{{ config('glow.mark.0') }}<em>//</em>{{ config('glow.mark.1') }}</span>
+      </a>
       <button id="qrp-theme" class="qrp__theme" type="button" aria-label="Đổi giao diện sáng/tối">
         <i class="ph-bold ph-moon-stars"></i>
       </button>
     </header>
+
+    <div class="qrp__intro">
+      <h1>Tạo mã QR</h1>
+      <p>miễn phí · tùy chỉnh · tải PNG/JPG/WEBP/SVG</p>
+    </div>
 
     <main class="qrp__main">
 
