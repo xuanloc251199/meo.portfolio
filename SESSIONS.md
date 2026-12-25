@@ -59,6 +59,10 @@ Dựng lại https://nhoclucyfer.topfolio.net/ trong Laravel: giữ bố cục, 
 - `public/css/glow.css`, `resources/views/glow/` — xanh dương thành đỏ, xanh ngọc thành vàng gold, nền đỏ rượu sẫm, chữ kem; biến `--blue`/`--cyan` đổi tên thành `--red`/`--gold`.
 - `public/img/glow/` — 9 hình 3D đổi màu theo; hàm `$art()` gắn phiên bản để trình duyệt tải hình mới. Bản xanh còn trong git (`b317bbb`).
 
+#### Task 9: Đổi favicon mèo sang đỏ vàng
+- `public/img/favicon/`, `public/favicon.ico` — thân mèo chuyển từ đỏ sang vàng; icon điện thoại có nền đỏ rượu; màu trong manifest đổi theo.
+- `partials/favicon.blade.php` — gắn phiên bản vào đường dẫn icon.
+
 ### Vấn đề còn tồn đọng
 - Email, số điện thoại và thành phố lấy theo trang Topfolio, đang khác với phần Settings trong admin.
 - Chưa có link Behance (`config/glow.php` để trống nên nút tự ẩn).
