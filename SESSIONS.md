@@ -63,6 +63,10 @@ Dựng lại https://nhoclucyfer.topfolio.net/ trong Laravel: giữ bố cục, 
 - `public/img/favicon/`, `public/favicon.ico` — thân mèo chuyển từ đỏ sang vàng; icon điện thoại có nền đỏ rượu; màu trong manifest đổi theo.
 - `partials/favicon.blade.php` — gắn phiên bản vào đường dẫn icon.
 
+#### Task 10: Gỡ trang `/classic` và `/stage`
+- Xóa view, CSS, JS chỉ hai trang này dùng; hai đường dẫn cũ chuyển hướng 301 về `/`. Bản cuối còn trong git ở `ee0c6fd`.
+- Giữ `public/img/stage/avatar.webp` (trang chủ đang dùng) và các ảnh trong `public/img/`.
+
 ### Vấn đề còn tồn đọng
 - Email, số điện thoại và thành phố lấy theo trang Topfolio, đang khác với phần Settings trong admin.
 - Chưa có link Behance (`config/glow.php` để trống nên nút tự ẩn).
