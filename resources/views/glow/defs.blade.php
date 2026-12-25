@@ -16,7 +16,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
 
-    <linearGradient id="g-cat" gradientUnits="userSpaceOnUse" x1="10" y1="75" x2="75" y2="10"><stop offset="0" stop-color="#3d7bff"/><stop offset="1" stop-color="#8fe9ff"/></linearGradient>
+    <linearGradient id="g-cat" gradientUnits="userSpaceOnUse" x1="10" y1="75" x2="75" y2="10"><stop offset="0" stop-color="#f13b2b"/><stop offset="1" stop-color="#f9d895"/></linearGradient>
     <symbol id="s-cat" viewBox="0 0 85 85"><g fill="url(#g-cat)">@include('partials.cat-path')</g></symbol>
 
     @foreach ([

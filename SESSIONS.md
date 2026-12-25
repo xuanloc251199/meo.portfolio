@@ -55,6 +55,10 @@ Dựng lại https://nhoclucyfer.topfolio.net/ trong Laravel: giữ bố cục, 
 - `resources/views/partials/favicon.blade.php` — favicon, apple-touch-icon và manifest cho mọi trang, gồm cả `/admin`; xóa `icon.svg`.
 - `public/img/favicon/` — manifest mang tên Mai Xuân Lộc; `apple-touch-icon.png` có nền trắng vì iOS tô nền trong suốt thành đen. `public/favicon.ico` trước đây là file rỗng.
 
+#### Task 8: Đổi tông trang chủ sang đỏ và vàng gold
+- `public/css/glow.css`, `resources/views/glow/` — xanh dương thành đỏ, xanh ngọc thành vàng gold, nền đỏ rượu sẫm, chữ kem; biến `--blue`/`--cyan` đổi tên thành `--red`/`--gold`.
+- `public/img/glow/` — 9 hình 3D đổi màu theo; hàm `$art()` gắn phiên bản để trình duyệt tải hình mới. Bản xanh còn trong git (`b317bbb`).
+
 ### Vấn đề còn tồn đọng
 - Email, số điện thoại và thành phố lấy theo trang Topfolio, đang khác với phần Settings trong admin.
 - Chưa có link Behance (`config/glow.php` để trống nên nút tự ẩn).

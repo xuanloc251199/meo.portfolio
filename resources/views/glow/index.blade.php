@@ -2,6 +2,8 @@
   $s = fn (string $key, string $default = '') => $settings[$key] ?? $default;
   $avatar = $s('avatar_image', 'avatars/avatar.png');
   $avatarUrl = $avatar === 'avatars/avatar.png' ? asset('img/stage/avatar.webp') : asset('storage/'.$avatar);
+  // Gắn phiên bản để đổi hình là trình duyệt tải lại.
+  $art = fn (string $file) => asset('img/glow/'.$file).'?v='.filemtime(public_path('img/glow/'.$file));
   $isLink = fn (?string $url) => filled($url) && ! str_starts_with($url, '#');
   $facebook = $s('facebook_url');
   $instagram = $s('instagram_url');
@@ -24,7 +26,7 @@
   $other = app()->getLocale() === 'vi' ? 'en' : 'vi';
   $icons = ['camera', 'pen', 'play', 'screen', 'spark'];
   $folderNames = ['design' => 'Design & Brand', 'photography' => 'Photography', 'video' => 'Video', 'web' => 'Web / UI', 'app' => 'App', 'uiux' => 'UI / UX'];
-  $tints = ['#1257ff', '#6b4dff', '#0a7bff', '#12b5d8', '#4a3dff', '#1257ff'];
+  $tints = ['#e7190f', '#f23852', '#e0530e', '#d8a012', '#f12b3f', '#e7190f'];
   $n = fn (int $i) => str_pad((string) $i, 2, '0', STR_PAD_LEFT);
   $total = $featured->count();
 @endphp
@@ -41,7 +43,7 @@
   <meta property="og:title" content="{{ $me['name'] }} — {{ $me['role'] }}">
   <meta property="og:description" content="{{ $me['intro'] }}">
   <meta property="og:image" content="{{ asset('img/og-image.jpg') }}">
-  <meta name="theme-color" content="#060b22">
+  <meta name="theme-color" content="#220609">
   @include('partials.favicon')
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +75,7 @@
 
   <main>
     <section class="hero" id="top">
-      <div class="hero__bg" aria-hidden="true"><i class="glow"></i><i class="violet"></i><i class="cyan"></i><i class="beam"></i><i class="grid"></i><i class="square" data-depth style="--depth:49"></i><i class="letter" data-depth style="--depth:58">X</i></div>
+      <div class="hero__bg" aria-hidden="true"><i class="glow"></i><i class="wine"></i><i class="gold"></i><i class="beam"></i><i class="grid"></i><i class="square" data-depth style="--depth:49"></i><i class="letter" data-depth style="--depth:58">X</i></div>
       <p class="meta meta--l">[ 01 ] Portfolio <b>{{ $year }}</b><br>{{ $me['role'] }}</p>
       <p class="meta meta--r">{{ $me['coords'] }}<br>Ver. <b>Glow//{{ $year }}</b> — {{ $achievements->firstWhere('label', 'Years of experience')?->number ?? '' }} {{ __('years of experience') }}</p>
       <h1 aria-label="Design beyond the screen.">
@@ -82,14 +84,14 @@
           <span class="who" aria-hidden="true"><svg><use href="#s-cat"/></svg><span>{{ $me['name'] }}<em>{{ $me['role'] }}</em></span></span>
           <span class="pill" aria-hidden="true">beyond</span>
         </span>
-        <span class="row row--3"><img class="pixel" src="{{ asset('img/glow/pixel-cursor.webp') }}" alt="" width="400" height="400" aria-hidden="true">{!! $split('The', 'chrome') !!} {!! $split('screen', 'chrome', 4) !!}<span class="dot" style="--i:10" aria-hidden="true">.</span></span>
+        <span class="row row--3"><img class="pixel" src="{{ $art('pixel-cursor.webp') }}" alt="" width="400" height="400" aria-hidden="true">{!! $split('The', 'chrome') !!} {!! $split('screen', 'chrome', 4) !!}<span class="dot" style="--i:10" aria-hidden="true">.</span></span>
       </h1>
-      <div class="obj obj--star" data-depth style="--depth:16" aria-hidden="true"><img src="{{ asset('img/glow/glass-star.webp') }}" alt="" width="400" height="400"></div>
-      <div class="obj obj--cursor" data-depth style="--depth:22" aria-hidden="true"><img src="{{ asset('img/glow/glass-cursor.webp') }}" alt="" width="460" height="460"></div>
-      <div class="obj obj--ring" data-depth style="--depth:32" aria-hidden="true"><img src="{{ asset('img/glow/chrome-liquid.webp') }}" alt="" width="640" height="640"></div>
+      <div class="obj obj--star" data-depth style="--depth:16" aria-hidden="true"><img src="{{ $art('glass-star.webp') }}" alt="" width="400" height="400"></div>
+      <div class="obj obj--cursor" data-depth style="--depth:22" aria-hidden="true"><img src="{{ $art('glass-cursor.webp') }}" alt="" width="460" height="460"></div>
+      <div class="obj obj--ring" data-depth style="--depth:32" aria-hidden="true"><img src="{{ $art('chrome-liquid.webp') }}" alt="" width="640" height="640"></div>
       <div class="hero__cta">
         <p><b>{{ $me['name'] }}</b> — {{ $me['intro'] }}</p>
-        <div><a class="btn btn--blue" href="#work">{{ __('See projects') }} <svg><use href="#i-arrow"/></svg></a><a class="btn" href="#contact">{{ __('Contact') }}</a></div>
+        <div><a class="btn btn--red" href="#work">{{ __('See projects') }} <svg><use href="#i-arrow"/></svg></a><a class="btn" href="#contact">{{ __('Contact') }}</a></div>
       </div>
       <div class="hero__foot">
         <ul>@foreach ($services as $service)<li>{{ $service->title }}</li>@endforeach</ul>
@@ -102,8 +104,8 @@
         <div class="frame reveal reveal--left">
           <div class="portrait"><img src="{{ $avatarUrl }}" alt="{{ __('Portrait of') }} {{ $me['name'] }}" width="1000" height="1000" loading="lazy">
             <span class="tag tag--tl">{{ $me['name'] }}<b>● Rec</b></span><span class="tag tag--br">{{ $me['city'] }} — {{ $year }}</span></div>
-          <img class="frame__star" src="{{ asset('img/glow/glass-star.webp') }}" alt="" width="400" height="400" loading="lazy" data-speed="-.12" aria-hidden="true">
-          <img class="frame__cursor" src="{{ asset('img/glow/glass-cursor.webp') }}" alt="" width="460" height="460" loading="lazy" data-speed=".18" aria-hidden="true">
+          <img class="frame__star" src="{{ $art('glass-star.webp') }}" alt="" width="400" height="400" loading="lazy" data-speed="-.12" aria-hidden="true">
+          <img class="frame__cursor" src="{{ $art('glass-cursor.webp') }}" alt="" width="460" height="460" loading="lazy" data-speed=".18" aria-hidden="true">
         </div>
         <div>
           <p class="eyebrow reveal">[ 02 ] {{ __('Introduction') }} — <b>About</b></p>
@@ -131,12 +133,12 @@
         <div class="folders" role="tablist" aria-label="{{ __('Project folders') }}">
           @foreach ($folders as $type => $items)
             <button type="button" class="folder reveal" style="--d:{{ $loop->index }}" role="tab" id="folder-{{ $type }}" aria-controls="files-{{ $type }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" tabindex="{{ $loop->first ? 0 : -1 }}">
-              <img class="folder__back" src="{{ asset('img/glow/folder-back.webp') }}" alt="" width="800" height="667" loading="lazy" aria-hidden="true">
+              <img class="folder__back" src="{{ $art('folder-back.webp') }}" alt="" width="800" height="667" loading="lazy" aria-hidden="true">
               <span class="folder__cards" aria-hidden="true">
                 <span class="card card--id"><small>Designer</small><b>{{ $me['name'] }}</b><small>Folder</small><b>{{ $folderNames[$type] ?? $type }}</b></span>
                 @foreach ([$items->get(1) ?? $items->first(), $items->first()] as $p)<img class="card" src="{{ $p->image_url }}" alt="" loading="lazy">@endforeach
               </span>
-              <img class="folder__front" src="{{ asset('img/glow/folder-front.webp') }}" alt="" width="800" height="667" loading="lazy" aria-hidden="true">
+              <img class="folder__front" src="{{ $art('folder-front.webp') }}" alt="" width="800" height="667" loading="lazy" aria-hidden="true">
               <span class="folder__label"><i>{{ $n($loop->iteration) }}</i><span><b>{{ $folderNames[$type] ?? $type }}</b><small>{{ trans_choice(':count project|:count projects', $items->count()) }}</small></span></span>
             </button>
           @endforeach
@@ -193,7 +195,7 @@
 
     <section class="studio" id="studio">
       <div class="studio__box">
-        <img class="studio__scene" src="{{ asset('img/glow/studio-workspace.webp') }}" alt="" width="1536" height="1024" loading="lazy" aria-hidden="true">
+        <img class="studio__scene" src="{{ $art('studio-workspace.webp') }}" alt="" width="1536" height="1024" loading="lazy" aria-hidden="true">
         <div class="studio__title">
           <p>[ 05 ] {{ __('Inside the studio') }}</p>
           <h2>Next<br>Project.</h2>
@@ -207,7 +209,7 @@
     </section>
 
     <section class="svc" id="services">
-      <img class="svc__capsule" src="{{ asset('img/glow/glass-capsule.webp') }}" alt="" width="900" height="300" loading="lazy" aria-hidden="true">
+      <img class="svc__capsule" src="{{ $art('glass-capsule.webp') }}" alt="" width="900" height="300" loading="lazy" aria-hidden="true">
       <div class="wrap">
         <p class="eyebrow reveal">[ 06 ] {{ __('Expertise') }} — <b>Services</b></p>
         <h2 class="split" aria-label="What I do.">{!! $split('What I do.', 'chrome') !!}</h2>
@@ -253,8 +255,8 @@
           <dl class="facts reveal" style="--d:5"><div><dt>{{ __('Phone / Zalo') }}</dt><dd>{{ $me['phone'] }}</dd></div><div><dt>{{ __('Based in') }}</dt><dd>{{ $me['city'] }}</dd></div><div><dt>{{ __('Availability') }}</dt><dd>{{ $me['status'] }}</dd></div></dl>
         </div>
         <a class="touch reveal reveal--zoom" href="mailto:{{ $me['email'] }}" aria-label="{{ __('Send an email to start a project') }}">
-          <span class="touch__box"><img class="touch__hand" src="{{ asset('img/glow/hand-touch.webp') }}" alt="" width="898" height="1122" loading="lazy"><i class="pulse"></i><i class="pulse"></i><span>Touch to start<br>— {{ __('Your next project') }}</span></span>
-          <img class="touch__star" src="{{ asset('img/glow/glass-star.webp') }}" alt="" width="400" height="400" loading="lazy" aria-hidden="true">
+          <span class="touch__box"><img class="touch__hand" src="{{ $art('hand-touch.webp') }}" alt="" width="898" height="1122" loading="lazy"><i class="pulse"></i><i class="pulse"></i><span>Touch to start<br>— {{ __('Your next project') }}</span></span>
+          <img class="touch__star" src="{{ $art('glass-star.webp') }}" alt="" width="400" height="400" loading="lazy" aria-hidden="true">
         </a>
       </div>
       <form class="wrap write reveal" id="write" action="{{ route('contact.send') }}" method="POST"
@@ -270,7 +272,7 @@
         <label>{{ __('Email address*') }}<input type="email" name="email" autocomplete="email" maxlength="255" required></label>
         <label>{{ __('Phone Number*') }}<input type="tel" name="phone" autocomplete="tel" maxlength="50" required></label>
         <label class="wide">{{ __('A Few Words*') }}<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
-        <div class="wide write__end"><button class="btn btn--blue" type="submit">{{ __('Send Message') }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></button><p class="write__status" role="status"></p></div>
+        <div class="wide write__end"><button class="btn btn--red" type="submit">{{ __('Send Message') }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></button><p class="write__status" role="status"></p></div>
       </form>
     </section>
   </main>
