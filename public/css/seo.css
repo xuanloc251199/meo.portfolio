@@ -397,6 +397,13 @@ body.seop-body {
 .editor p { margin: 0 0 1.4rem; }
 .editor ul, .editor ol { margin: 0 0 1.4rem; padding-left: 2.4rem; }
 .editor li { margin-bottom: 0.6rem; }
+/* plugins.css xóa các kiểu này, đặt lại cho nội dung bài viết */
+.editor ul { list-style: disc; }
+.editor ol { list-style: decimal; }
+.editor li::marker { color: var(--seo-accent); }
+.editor :is(strong, b) { font-weight: 700; }
+.editor :is(h1, h2, h3, h4, h5, h6) :is(strong, b) { font-weight: inherit; }
+.editor :is(em, i) { font-style: italic; }
 .editor blockquote {
   margin: 0 0 1.4rem;
   padding: 0.4rem 0 0.4rem 1.6rem;
