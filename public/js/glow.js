@@ -125,13 +125,7 @@
     });
     frame.addEventListener('pointerleave', () => { card.style.setProperty('--tx', '0deg'); card.style.setProperty('--ty', '0deg'); });
 
-    const pics = $$('img', peek);
-    $$('.svc__list li').forEach((row, i) => {
-      row.addEventListener('pointerenter', () => { $$('img', peek).forEach((p) => p.classList.toggle('on', p === pics[i])); peek.classList.remove('sq'); peek.classList.add('on'); });
-      row.addEventListener('pointerleave', () => peek.classList.remove('on'));
-    });
-
-    // Danh sách dự án: ảnh chỉ tải khi rê tới, tải sẵn dòng trên và dòng dưới
+    // Danh sách dự án và dịch vụ: ảnh chỉ tải khi rê tới, tải sẵn dòng trên và dòng dưới
     const cache = new Map();
     const thumb = (row) => {
       const src = row?.dataset.thumb;
@@ -146,15 +140,17 @@
       return cache.get(src);
     };
     let hovered = null;
-    $$('.files li').forEach((row) => {
+    $$('.files li, .svc__list li').forEach((row) => {
       row.addEventListener('pointerenter', (e) => {
         if (e.pointerType === 'touch') return;
         hovered = row;
         const img = thumb(row);
+        if (!img) return;
         img.decode().then(() => {
           if (hovered !== row) return;
           $$('img', peek).forEach((p) => p.classList.toggle('on', p === img));
-          peek.classList.add('sq', 'on');
+          peek.classList.toggle('sq', !!row.closest('.files'));
+          peek.classList.add('on');
         }).catch(() => { if (hovered === row) peek.classList.remove('on'); });
         thumb(row.previousElementSibling);
         thumb(row.nextElementSibling);

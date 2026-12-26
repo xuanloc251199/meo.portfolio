@@ -58,7 +58,7 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="cur off" aria-hidden="true"></div>
   <div class="ring off" aria-hidden="true"><span>{{ __('VIEW') }}</span></div>
-  <div class="peek" aria-hidden="true">@foreach ($services as $service)@if ($shot = $featured->values()->get($loop->index % max(1, $total)))<img src="{{ $shot->image_url }}" alt="" loading="lazy">@endif @endforeach</div>
+  <div class="peek" aria-hidden="true"></div>
 
   <header class="nav">
     <a class="logo" href="#top" aria-label="{{ implode(' ', $me['mark']) }}, {{ __('back to top') }}"><svg><use href="#s-cat"/></svg><b>{{ $me['mark'][0] }} <em>{{ $me['mark'][1] }}</em></b></a>
@@ -217,7 +217,7 @@
         <h2 class="split" aria-label="What I do.">{!! $split('What I do.', 'chrome') !!}</h2>
         <ul class="svc__list">
           @foreach ($services as $service)
-            <li class="reveal"><i>{{ $n($loop->iteration) }}</i><h3>{{ $service->title }}@if ($service->tr('title') !== $service->title)<small>{{ $service->tr('title') }}</small>@endif</h3><p>{{ $service->tr('description') }}</p><span>{{ $service->tags->first()?->name ?? __('Per project') }}</span><a href="#contact" aria-label="{{ __('Get in touch about') }} {{ $service->tr('title') }}"><svg><use href="#i-arrow"/></svg></a></li>
+            <li class="reveal" data-thumb="{{ $serviceShots[$service->id] ?? '' }}"><i>{{ $n($loop->iteration) }}</i><h3>{{ $service->title }}@if ($service->tr('title') !== $service->title)<small>{{ $service->tr('title') }}</small>@endif</h3><p>{{ $service->tr('description') }}</p><span>{{ $service->tags->first()?->name ?? __('Per project') }}</span><a href="#contact" aria-label="{{ __('Get in touch about') }} {{ $service->tr('title') }}"><svg><use href="#i-arrow"/></svg></a></li>
           @endforeach
         </ul>
         <ol class="steps">

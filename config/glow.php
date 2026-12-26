@@ -20,6 +20,8 @@ return [
     ],
     // ID 6 dự án tiêu biểu, trang tự xếp mới trước. Để trống thì tự lấy xen kẽ từng loại.
     'featured' => [29, 2, 32, 39, 19, 33],
+    // Ảnh hiện khi rê chuột vào dịch vụ: ID dịch vụ => loại dự án, riêng 'event' là dự án có tag Event.
+    'service_types' => [1 => 'photography', 2 => 'design', 3 => 'video', 4 => 'web', 5 => 'event'],
     // Bảng giá quay chụp. Sửa giá hoặc nội dung thì sửa cả hai ngôn ngữ.
     'pricing' => [
         'vi' => [

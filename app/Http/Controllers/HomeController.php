@@ -35,7 +35,13 @@ class HomeController extends Controller
                 ->take(6);
         }
 
-        return view('glow.index', $data + ['folders' => $folders->take(4), 'featured' => $featured, 'me' => $me]);
+        // Mỗi dịch vụ một ảnh đúng loại, ưu tiên dự án tiêu biểu.
+        $pool = $featured->concat($data['projects'])->unique('id');
+        $serviceShots = collect(config('glow.service_types', []))->map(fn (string $type) => $pool->first(
+            fn ($p) => $type === 'event' ? $p->tags->contains('name', 'Event') : $p->type === $type
+        )?->image_url);
+
+        return view('glow.index', $data + ['serviceShots' => $serviceShots, 'folders' => $folders->take(4), 'featured' => $featured, 'me' => $me]);
     }
 
     private function portfolioData(): array
