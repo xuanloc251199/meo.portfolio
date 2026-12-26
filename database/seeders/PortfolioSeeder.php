@@ -96,17 +96,6 @@ class PortfolioSeeder extends Seeder
             'design', 'design', 'design', 'design', 'design', 'design',
         ];
 
-        $projects[] = [
-            'image' => 'img/demo/mockup.webp',
-            'size' => '1400x1400',
-            'title' => 'Meo Portfolio Website',
-            'tags' => ['Web Development', 'UI/UX Design'],
-            'description' => 'Personal portfolio website built with Laravel 12 and a Filament admin panel.',
-            'link' => 'https://github.com/xuanloc251199/meo.portfolio',
-            'opposite' => true,
-            'type' => 'web',
-        ];
-
         foreach ($projects as $i => $project) {
             $tags = $project['tags'];
             unset($project['tags']);

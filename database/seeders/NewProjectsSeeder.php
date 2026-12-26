@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Thêm 10 dự án mới và sửa lỗi ở các dự án cũ.
+ * Thêm dự án mới, gỡ dự án không dùng nữa và sửa lỗi ở các dự án cũ.
  * Chạy lại nhiều lần được: dự án đã có thì bỏ qua, lỗi cũ chỉ sửa khi giá trị sai vẫn còn.
  * Ảnh bìa nằm ở storage/app/public/works, không theo git, nên phải chép riêng khi đưa lên host.
  */
@@ -19,6 +19,7 @@ class NewProjectsSeeder extends Seeder
         DB::transaction(function () {
             $this->fixOldProjects();
             $this->addNewProjects();
+            $this->removeProjects();
         });
     }
 
@@ -42,9 +43,18 @@ class NewProjectsSeeder extends Seeder
             ['works/avt.png', 'link', 'https://drive.google.com/drive/u/2/folders/1T_Q_OywJOAPBPojaf307DAtUvcGCHo4X', null],
         ];
 
+        // Bản đã thêm trước khi Speakify có tên miền.
+        $fixes[] = ['works/speakify.jpg', 'link', null, 'https://speakify.com.vn/'];
+
         foreach ($fixes as [$image, $column, $wrong, $right]) {
             Project::where('image', $image)->where($column, $wrong)->update([$column => $right]);
         }
+    }
+
+    private function removeProjects(): void
+    {
+        // Abogo và website portfolio này.
+        Project::whereIn('image', ['works/abogo.jpg', 'img/demo/mockup.webp'])->delete();
     }
 
     private function addNewProjects(): void
@@ -52,8 +62,7 @@ class NewProjectsSeeder extends Seeder
         $projects = [
             ['image' => 'works/koaniva.jpg', 'type' => 'web', 'title' => 'Koaniva', 'title_vi' => null, 'description' => 'Booking website for villas, hotels, resorts and tours across Vietnam, in Vietnamese and English.', 'description_vi' => 'Website đặt villa, khách sạn, resort và tour trên khắp Việt Nam, có tiếng Việt và tiếng Anh.', 'link' => 'https://koaniva.com', 'tags' => ['Web Development', 'UI/UX Design']],
             ['image' => 'works/deutsch-mit-ananas.jpg', 'type' => 'web', 'title' => 'Deutsch Mit Ananas', 'title_vi' => null, 'description' => 'German learning website with vocabulary, grammar, shadowing practice and a word rain game.', 'description_vi' => 'Website học tiếng Đức với từ vựng, ngữ pháp, luyện shadowing và game Mưa Từ Vựng.', 'link' => 'https://ananasdeutsch.com', 'tags' => ['Web Development', 'UI/UX Design']],
-            ['image' => 'works/abogo.jpg', 'type' => 'web', 'title' => 'Abogo - Website & App', 'title_vi' => 'Abogo - Website & ứng dụng', 'description' => 'Website and mobile app for booking villas, resorts, apartments and hotels.', 'description_vi' => 'Website và ứng dụng di động đặt villa, resort, căn hộ và khách sạn.', 'link' => 'https://abogo.com', 'tags' => ['Web Development', 'App Development', 'UI/UX Design']],
-            ['image' => 'works/speakify.jpg', 'type' => 'web', 'title' => 'Speakify - IELTS Speaking', 'title_vi' => 'Speakify - Luyện nói IELTS', 'description' => 'IELTS Speaking practice website with automatic scoring, online classes and an admin area.', 'description_vi' => 'Website luyện nói IELTS có chấm điểm tự động, lớp học trực tuyến và trang quản trị.', 'link' => null, 'tags' => ['Web Development', 'UI/UX Design']],
+            ['image' => 'works/speakify.jpg', 'type' => 'web', 'title' => 'Speakify - IELTS Speaking', 'title_vi' => 'Speakify - Luyện nói IELTS', 'description' => 'IELTS Speaking practice website with automatic scoring, online classes and an admin area.', 'description_vi' => 'Website luyện nói IELTS có chấm điểm tự động, lớp học trực tuyến và trang quản trị.', 'link' => 'https://speakify.com.vn/', 'tags' => ['Web Development', 'UI/UX Design']],
             ['image' => 'works/mira-family.jpg', 'type' => 'design', 'title' => 'Mira Family Brand Identity', 'title_vi' => 'Nhận diện thương hiệu Mira Family', 'description' => 'Logo and brand guideline for a healthcare brand.', 'description_vi' => 'Logo và bộ quy chuẩn thương hiệu trong lĩnh vực chăm sóc sức khỏe.', 'link' => null, 'tags' => ['Brand Identity', 'Logo', '2D Design']],
             // Chưa có link công khai phù hợp.
             ['image' => 'works/dat-viet.jpg', 'type' => 'design', 'title' => 'Dat Viet Brand Identity', 'title_vi' => 'Nhận diện thương hiệu Đất Việt', 'description' => 'Logo, packaging and stationery for a traditional rice cake brand.', 'description_vi' => 'Logo, bao bì và ấn phẩm văn phòng cho thương hiệu bánh chưng, bánh dày.', 'link' => null, 'tags' => ['Brand Identity', 'Logo', 'Products']],

@@ -130,7 +130,6 @@ class VietnameseContentSeeder extends Seeder
             ['image' => 'works/Computer-Science-Logo.png', 'description' => 'Brand Identity of Computer Science.', 'title_vi' => 'Logo Khoa học Máy tính', 'description_vi' => 'Nhận diện thương hiệu ngành Khoa học Máy tính.'],
             ['image' => 'works/avatar-OYV.png', 'description' => 'Media Publication of MC Talent Competition - Own Your Voice.', 'title_vi' => 'Cuộc thi MC - Own Your Voice', 'description_vi' => 'Ấn phẩm truyền thông cuộc thi MC tài năng - Own Your Voice.'],
             ['image' => 'works/backdrop-ht.png', 'description' => 'Other Media Publication.', 'title_vi' => 'Ấn phẩm truyền thông khác', 'description_vi' => 'Các ấn phẩm truyền thông khác.'],
-            ['image' => 'img/demo/mockup.webp', 'description' => 'Personal portfolio website built with Laravel 12 and a Filament admin panel.', 'title_vi' => 'Website Portfolio Meo', 'description_vi' => 'Website portfolio cá nhân xây dựng bằng Laravel 12 và trang quản trị Filament.'],
         ];
 
         foreach ($projects as $project) {
