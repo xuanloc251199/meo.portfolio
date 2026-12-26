@@ -39,6 +39,7 @@ section[id] { scroll-margin-top: 0; }
 .cur.off, .ring.off { opacity: 0; }
 .peek { z-index: 60; width: 280px; height: 210px; margin: -105px 0 0 -140px; border-radius: 16px; overflow: hidden; opacity: 0; transform: rotate(-6deg) scale(.6); box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 0 30px 60px -20px #000, 0 0 40px rgba(232, 30, 15, .5); transition: opacity .35s, transform .5s var(--ease); }
 .peek.on { opacity: 1; transform: rotate(-3deg); }
+.peek.sq { width: 240px; height: 240px; margin: -120px 0 0 -120px; background: #30070b; }
 .peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
 .peek img.on { opacity: 1; }
 

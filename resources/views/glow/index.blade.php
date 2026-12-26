@@ -148,7 +148,7 @@
             <p class="files__bar"><i></i><i></i><i></i><span>C:/ARCHIVE/<b>{{ $n($loop->iteration) }}_{{ Str::upper(Str::slug($folderNames[$type] ?? $type)) }}</b></span></p>
             <ul>
               @foreach ($items as $p)
-                <li style="--i:{{ min($loop->index, 12) }}"><a @if ($isLink($p->link)) href="{{ $p->link }}" target="_blank" rel="noopener" @endif><i></i><b>{{ $p->tr('title') }}</b><span>{{ $p->tags->pluck('name')->join(' · ') }}</span><span>{{ __($p->type_label) }}</span><em aria-hidden="true">{{ $isLink($p->link) ? '↗' : '' }}</em></a></li>
+                <li style="--i:{{ min($loop->index, 12) }}" data-thumb="{{ $p->image_url }}"><a @if ($isLink($p->link)) href="{{ $p->link }}" target="_blank" rel="noopener" @endif><i></i><b>{{ $p->tr('title') }}</b><span>{{ $p->tags->pluck('name')->join(' · ') }}</span><span>{{ __($p->type_label) }}</span><em aria-hidden="true">{{ $isLink($p->link) ? '↗' : '' }}</em></a></li>
               @endforeach
             </ul>
           </div>

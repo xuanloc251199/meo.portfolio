@@ -197,7 +197,7 @@ class PortfolioSeeder extends Seeder
             ['key' => 'email', 'value' => 'maixuanloc0101@gmail.com', 'label' => 'Email liên hệ'],
             ['key' => 'location_text', 'value' => 'Ngu Hanh Son, Da Nang', 'label' => 'Địa điểm hiển thị'],
             ['key' => 'location_map_url', 'value' => 'https://maps.app.goo.gl/9ctabUaFWEXtpLd47', 'label' => 'Link Google Maps'],
-            ['key' => 'facebook_url', 'value' => 'https://www.facebook.com/meo.meiiu', 'label' => 'Link Facebook'],
+            ['key' => 'facebook_url', 'value' => 'https://www.facebook.com/meomedia.2511/', 'label' => 'Link Facebook'],
             ['key' => 'instagram_url', 'value' => 'https://www.instagram.com/_meo2511/', 'label' => 'Link Instagram'],
         ];
 

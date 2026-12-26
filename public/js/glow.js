@@ -105,7 +105,8 @@
       at.y = e.clientY;
       if (!at.on) { at.rx = at.x; at.ry = at.y; show(true); }
       place(dot, at.x, at.y);
-      place(peek, at.x + 170, at.y);
+      // Sát mép phải thì ảnh lật sang trái, sát mép trên dưới thì dừng lại trong màn hình
+      place(peek, at.x + (at.x + 330 > innerWidth ? -170 : 170), Math.min(Math.max(at.y, 140), innerHeight - 140));
       ring.classList.toggle('big', !!e.target.closest?.('.folder'));
       if (scrollY < innerHeight) {
         hero.style.setProperty('--mx', (at.x / innerWidth * 2 - 1).toFixed(3));
@@ -126,8 +127,39 @@
 
     const pics = $$('img', peek);
     $$('.svc__list li').forEach((row, i) => {
-      row.addEventListener('pointerenter', () => { pics.forEach((p, k) => p.classList.toggle('on', k === i)); peek.classList.add('on'); });
+      row.addEventListener('pointerenter', () => { $$('img', peek).forEach((p) => p.classList.toggle('on', p === pics[i])); peek.classList.remove('sq'); peek.classList.add('on'); });
       row.addEventListener('pointerleave', () => peek.classList.remove('on'));
+    });
+
+    // Danh sách dự án: ảnh chỉ tải khi rê tới, tải sẵn dòng trên và dòng dưới
+    const cache = new Map();
+    const thumb = (row) => {
+      const src = row?.dataset.thumb;
+      if (!src) return null;
+      if (!cache.has(src)) {
+        const img = new Image();
+        img.alt = '';
+        img.src = src;
+        peek.append(img);
+        cache.set(src, img);
+      }
+      return cache.get(src);
+    };
+    let hovered = null;
+    $$('.files li').forEach((row) => {
+      row.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        hovered = row;
+        const img = thumb(row);
+        img.decode().then(() => {
+          if (hovered !== row) return;
+          $$('img', peek).forEach((p) => p.classList.toggle('on', p === img));
+          peek.classList.add('sq', 'on');
+        }).catch(() => { if (hovered === row) peek.classList.remove('on'); });
+        thumb(row.previousElementSibling);
+        thumb(row.nextElementSibling);
+      });
+      row.addEventListener('pointerleave', () => { hovered = null; peek.classList.remove('on'); });
     });
   }
 
