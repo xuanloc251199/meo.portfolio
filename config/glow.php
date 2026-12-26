@@ -3,7 +3,7 @@
 // Nội dung riêng của trang chủ. Mục có 'vi' và 'en' hiện theo ngôn ngữ đang chọn. Dự án, dịch vụ, thành tích và công cụ lấy từ admin.
 return [
     'name' => 'Mai Xuân Lộc',
-    'mark' => ['LX', 'XUÂN'],
+    'mark' => ['Mewnity', 'Media'],
     'role' => 'Freelance Media, Event & Developer',
     'city' => ['vi' => 'Đà Nẵng', 'en' => 'Da Nang'],
     'coords' => '16.0° N / 108.3° E',

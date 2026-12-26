@@ -61,7 +61,7 @@
   <div class="peek" aria-hidden="true">@foreach ($services as $service)@if ($shot = $featured->values()->get($loop->index % max(1, $total)))<img src="{{ $shot->image_url }}" alt="" loading="lazy">@endif @endforeach</div>
 
   <header class="nav">
-    <a class="logo" href="#top" aria-label="{{ $me['name'] }}, {{ __('back to top') }}"><svg><use href="#s-cat"/></svg><b>{{ $me['mark'][0] }}<em>//</em>{{ $me['mark'][1] }}</b></a>
+    <a class="logo" href="#top" aria-label="{{ implode(' ', $me['mark']) }}, {{ __('back to top') }}"><svg><use href="#s-cat"/></svg><b>{{ $me['mark'][0] }} <em>{{ $me['mark'][1] }}</em></b></a>
     <nav id="menu" aria-label="{{ __('Main menu') }}">
       <ul>
         @foreach ($nav as $id => $label)
@@ -129,7 +129,7 @@
       <div class="wrap">
         <p class="eyebrow reveal">[ 03 ] Digital archive</p>
         <h2 class="split" aria-label="Archive">{!! $split('Archive//', 'chrome') !!}</h2>
-        <p class="path reveal" style="--d:2">C:/{{ $me['mark'][1] }}/ARCHIVE · <b>{{ __(':count folders', ['count' => $folders->count()]) }}</b> · {{ __(':count projects', ['count' => $folders->flatten()->count()]) }} · {{ __('click a folder to open it') }}</p>
+        <p class="path reveal" style="--d:2">C:/{{ Str::upper($me['mark'][0]) }}/ARCHIVE · <b>{{ __(':count folders', ['count' => $folders->count()]) }}</b> · {{ __(':count projects', ['count' => $folders->flatten()->count()]) }} · {{ __('click a folder to open it') }}</p>
         <div class="folders" role="tablist" aria-label="{{ __('Project folders') }}">
           @foreach ($folders as $type => $items)
             <button type="button" class="folder reveal" style="--d:{{ $loop->index }}" role="tab" id="folder-{{ $type }}" aria-controls="files-{{ $type }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" tabindex="{{ $loop->first ? 0 : -1 }}">
