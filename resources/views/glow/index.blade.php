@@ -136,7 +136,9 @@
               <img class="folder__back" src="{{ $art('folder-back.webp') }}" alt="" width="800" height="667" loading="lazy" aria-hidden="true">
               <span class="folder__cards" aria-hidden="true">
                 <span class="card card--id"><small>Designer</small><b>{{ $me['name'] }}</b><small>Folder</small><b>{{ $folderNames[$type] ?? $type }}</b></span>
-                @foreach ([$items->get(1) ?? $items->first(), $items->first()] as $p)<img class="card" src="{{ $p->image_url }}" alt="" loading="lazy">@endforeach
+                {{-- Ảnh bìa thư mục ưu tiên dự án tiêu biểu --}}
+                @php($covers = $featured->where('type', $type)->concat($items)->unique('id')->values())
+                @foreach ([$covers->get(1) ?? $covers->first(), $covers->first()] as $p)<img class="card" src="{{ $p->image_url }}" alt="" loading="lazy">@endforeach
               </span>
               <img class="folder__front" src="{{ $art('folder-front.webp') }}" alt="" width="800" height="667" loading="lazy" aria-hidden="true">
               <span class="folder__label"><i>{{ $n($loop->iteration) }}</i><span><b>{{ $folderNames[$type] ?? $type }}</b><small>{{ trans_choice(':count project|:count projects', $items->count()) }}</small></span></span>

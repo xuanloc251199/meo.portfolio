@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasViTranslation;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
@@ -24,7 +25,14 @@ class Project extends Model
     protected $casts = [
         'opposite' => 'boolean',
         'images' => 'array',
+        'completed_at' => 'date',
     ];
+
+    /** Mới đến cũ; dự án chưa có ngày nằm cuối. */
+    public function scopeNewestFirst(Builder $query): void
+    {
+        $query->orderByDesc('completed_at')->orderBy('sort_order');
+    }
 
     public function getTypeLabelAttribute(): string
     {

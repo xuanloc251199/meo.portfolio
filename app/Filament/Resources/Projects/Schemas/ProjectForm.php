@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Projects\Schemas;
 
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -63,7 +64,12 @@ class ProjectForm
                 Toggle::make('opposite')
                     ->label('Opposite (đảo màu chữ trên nền card)')
                     ->required(),
+                DatePicker::make('completed_at')
+                    ->label('Ngày hoàn thành')
+                    ->helperText('Trang chủ xếp dự án từ mới đến cũ theo ngày này. Bỏ trống thì dự án nằm cuối.')
+                    ->default(now()),
                 TextInput::make('sort_order')
+                    ->helperText('Chỉ dùng khi hai dự án trùng ngày.')
                     ->required()
                     ->numeric()
                     ->default(0),

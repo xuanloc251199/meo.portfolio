@@ -18,7 +18,7 @@ return [
         'vi' => 'Freelancer thiết kế, chụp ảnh, dựng video và điều phối sự kiện tại Đà Nẵng.',
         'en' => 'Freelancer in design, photography, video editing and event coordination, based in Da Nang.',
     ],
-    // ID 6 dự án tiêu biểu theo thứ tự hiển thị. Để trống thì tự lấy xen kẽ từng loại.
+    // ID 6 dự án tiêu biểu, trang tự xếp mới trước. Để trống thì tự lấy xen kẽ từng loại.
     'featured' => [29, 2, 32, 39, 19, 33],
     // Bảng giá quay chụp. Sửa giá hoặc nội dung thì sửa cả hai ngôn ngữ.
     'pricing' => [

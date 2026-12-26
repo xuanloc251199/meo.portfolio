@@ -15,8 +15,7 @@ class ProjectsTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->defaultSort('sort_order')
-            ->reorderable('sort_order')
+            ->defaultSort('completed_at', 'desc')
             ->columns([
                 TextColumn::make('title')
                     ->searchable(),
@@ -33,6 +32,10 @@ class ProjectsTable
                     ->searchable(),
                 IconColumn::make('opposite')
                     ->boolean(),
+                TextColumn::make('completed_at')
+                    ->label('Ngày hoàn thành')
+                    ->date('d/m/Y')
+                    ->sortable(),
                 TextColumn::make('sort_order')
                     ->numeric()
                     ->sortable(),

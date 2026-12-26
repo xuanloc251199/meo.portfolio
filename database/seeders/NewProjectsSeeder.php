@@ -20,6 +20,7 @@ class NewProjectsSeeder extends Seeder
             $this->fixOldProjects();
             $this->addNewProjects();
             $this->removeProjects();
+            $this->setCompletedDates();
         });
     }
 
@@ -48,6 +49,71 @@ class NewProjectsSeeder extends Seeder
 
         foreach ($fixes as [$image, $column, $wrong, $right]) {
             Project::where('image', $image)->where($column, $wrong)->update([$column => $right]);
+        }
+    }
+
+    private function setCompletedDates(): void
+    {
+        // Ngày sửa cuối của file gốc trên Drive hoặc trong máy. Ngày đã sửa trong trang quản trị được giữ nguyên.
+        $dates = [
+            'works/koaniva.jpg' => '2026-12-23',
+            'works/deutsch-mit-ananas.jpg' => '2026-12-16',
+            'works/bs-huynh-dac-vu.jpg' => '2026-11-27',
+            'works/mira-family.jpg' => '2026-11-23',
+            'works/ngan-hang-mo-newlife.jpg' => '2026-11-03',
+            'works/bvpct-mri.jpg' => '2026-10-15',
+            'works/bvpct-brochure.jpg' => '2026-08-03',
+            'works/bvpct-vtv3.jpg' => '2026-07-13',
+            'works/bvpct-cme-kinh-vi-phau.jpg' => '2026-07-10',
+            'works/dat-viet.jpg' => '2026-05-12',
+            'works/speakify.jpg' => '2026-05-06',
+            'works/bvpct-an-pham.jpg' => '2026-04-22',
+            'works/bvpct-social.jpg' => '2026-04-21',
+            'works/bvpct-toan-canh.jpg' => '2026-04-04',
+            'works/bvpct-le-cong-bo-aaci.jpg' => '2026-04-03',
+            'works/bvpct-hanh-trinh-aaci.jpg' => '2026-04-02',
+            'works/bvpct-tvc-quang-ngai.jpg' => '2026-03-13',
+            'works/bvpct-khai-truong.jpg' => '2026-02-13',
+            'works/bvpct-year-end-party.jpg' => '2026-01-31',
+            'works/hon-tuong-dat-viet.jpg' => '2026-01-10',
+            'works/bvpct-du-lich-y-te.jpg' => '2025-12-17',
+            'works/bvpct-hoi-thao.jpg' => '2025-11-05',
+            'works/bvpct-recap-premier.jpg' => '2025-05-29',
+            'works/bv-phan-chau-trinh.jpg' => '2025-05-23',
+            'works/bvpct-premier-clinic.jpg' => '2025-05-20',
+            'works/fuji-logo.png' => '2025-01-22',
+            'works/nem-gia-si.png' => '2024-12-16',
+            'works/GHG.png' => '2024-12-14',
+            'works/the-next-gen.png' => '2024-10-30',
+            'works/moc-dieu-logo.png' => '2024-09-17',
+            'works/wedding-invitation.png' => '2024-09-13',
+            'works/menu-mia-viet.png' => '2024-09-12',
+            'works/tiktok-video.png' => '2024-09-04',
+            'works/yt-cover-2.png' => '2024-08-26',
+            'works/yen-coffee.png' => '2024-08-06',
+            'works/trai-hoa-quy.jpg' => '2024-07-31',
+            'works/short-tvc-wonder-gym.png' => '2024-06-09',
+            'works/backdrop-ht.png' => '2024-05-27',
+            'works/post.png' => '2024-04-10',
+            'works/thuy-tu.jpg' => '2024-04-08',
+            'works/linda-market.png' => '2024-03-23',
+            'works/thuy-tu-foody.png' => '2024-03-21',
+            'works/thuy-tu-mau.png' => '2024-03-20',
+            'works/Computer-Science-Logo.png' => '2024-03-07',
+            'works/tnc.png' => '2023-12-25',
+            'works/menu-thu-loc-tho.png' => '2023-12-25',
+            'works/khai-truong-tan-thanh-quan.png' => '2023-12-14',
+            'works/avatar-OYV.png' => '2023-11-23',
+            'works/zlightprofile.png' => '2023-10-11',
+            'works/kim-nhu.png' => '2023-09-17',
+            'works/fm.PNG' => '2023-05-31',
+            'works/bun-cha-quat.png' => '2022-10-15',
+            'works/avt.png' => '2022-10-15', // ước đoán, không còn file gốc
+            'works/logodh.png' => '2022-03-02',
+        ];
+
+        foreach ($dates as $image => $date) {
+            Project::where('image', $image)->whereNull('completed_at')->update(['completed_at' => $date]);
         }
     }
 

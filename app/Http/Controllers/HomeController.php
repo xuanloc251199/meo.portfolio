@@ -22,11 +22,11 @@ class HomeController extends Controller
         $me = collect(config('glow'))->map(fn ($v) => is_array($v) && isset($v['vi']) ? ($v[app()->getLocale()] ?? $v['vi']) : $v)->all();
         $data = $this->portfolioData();
         $ids = config('glow.featured', []);
-        $featured = $data['projects']->whereIn('id', $ids)->sortBy(fn ($p) => array_search($p->id, $ids))->values();
+        $featured = $data['projects']->whereIn('id', $ids)->values();
 
-        // Dự án tiêu biểu đứng đầu thư mục để làm ảnh bìa.
-        $folders = $data['projects']->groupBy('type')
-            ->map(fn ($items) => $items->sortBy(fn ($p) => $featured->contains('id', $p->id) ? 0 : 1)->values());
+        $folders = $data['projects']->groupBy('type')->sortKeysUsing(
+            fn ($a, $b) => array_search($a, array_keys(Project::TYPE_LABELS)) <=> array_search($b, array_keys(Project::TYPE_LABELS))
+        );
 
         // Chưa chọn thì lấy xen kẽ từng loại để không dồn vào một mảng.
         if ($featured->isEmpty()) {
@@ -41,7 +41,7 @@ class HomeController extends Controller
     private function portfolioData(): array
     {
         return [
-            'projects' => Project::with('tags')->orderBy('sort_order')->get(),
+            'projects' => Project::with('tags')->newestFirst()->get(),
             'tools' => Tool::orderBy('sort_order')->get(),
             'services' => Service::with('tags')->orderBy('sort_order')->get(),
             'education' => ResumeEntry::where('type', ResumeEntry::TYPE_EDUCATION)->orderBy('sort_order')->get(),
