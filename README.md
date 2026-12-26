@@ -34,23 +34,18 @@ Hoặc chạy qua Laragon: truy cập `http://meo.portfolio.test` (file `.htacce
 - `app/Filament/Resources/` — các màn hình CRUD của trang admin.
 - `app/Http/Controllers/ContactController.php` + `app/Mail/ContactMessage.php` — xử lý form liên hệ (validate + gửi mail).
 - `resources/views/` — Blade views:
-  - `layouts/app.blade.php` — layout chung (head, scripts)
-  - `partials/` — header, avatar, photoswipe
-  - `sections/` — intro, portfolio, about, resume, contact
+  - `glow/` — trang chủ
+  - `qr/`, `seo/` — hai công cụ ẩn
+  - `partials/` — favicon, nét logo mèo
   - `emails/contact.blade.php` — template email liên hệ
 - `public/css`, `public/js`, `public/img`, `public/fonts` — assets của template gốc.
 - `source-files/` — mã nguồn gốc các thư viện JS của template (tham khảo, không được serve).
 
-## Giao diện "Sân khấu" (bản xem thử)
-
-- URL: `/stage` — giao diện portfolio mới, dùng chung dữ liệu admin với trang chủ, song ngữ EN/VI, đang `noindex`.
-- File: `resources/views/stage/index.blade.php`, `public/css/stage.css`, `public/js/stage.js`.
-
 ## Trang chủ (giao diện "Glow")
 
 - URL: `/` — dựng lại theo bố cục và chuyển động của trang nhoclucyfer.topfolio.net. `/glow` chuyển hướng về đây.
-- Trang chủ cũ (song ngữ, có biểu mẫu liên hệ) nằm ở `/classic`, gắn `noindex`.
-- Dự án, dịch vụ, thành tích, công cụ, ảnh đại diện lấy từ admin; tên, liên hệ, 6 dự án tiêu biểu và danh sách khách hàng sửa trong `config/glow.php`.
+- `/classic` và `/stage` (giao diện cũ) đã gỡ, chuyển hướng về `/`.
+- Dự án, dịch vụ, thành tích, công cụ, ảnh đại diện lấy từ admin; tên, liên hệ, 6 dự án tiêu biểu và danh sách khách hàng, bảng giá quay chụp sửa trong `config/glow.php`.
 - File: `resources/views/glow/` (`index`, `defs` = icon SVG dùng chung), `public/img/glow/` (hình 3D), `public/css/glow.css`, `public/js/glow.js`.
 
 ## Trình tạo mã QR (trang ẩn)

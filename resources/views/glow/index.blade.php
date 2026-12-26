@@ -22,7 +22,7 @@
       })->join(' ');
   };
 
-  $nav = ['top' => __('Home'), 'about' => __('About'), 'archive' => 'Archive', 'work' => __('Projects'), 'studio' => 'Studio', 'contact' => __('Contact')];
+  $nav = ['top' => __('Home'), 'about' => __('About'), 'archive' => 'Archive', 'work' => __('Projects'), 'studio' => 'Studio', 'pricing' => __('Pricing'), 'contact' => __('Contact')];
   $other = app()->getLocale() === 'vi' ? 'en' : 'vi';
   $icons = ['camera', 'pen', 'play', 'screen', 'spark'];
   $folderNames = ['design' => 'Design & Brand', 'photography' => 'Photography', 'video' => 'Video', 'web' => 'Web / UI', 'app' => 'App', 'uiux' => 'UI / UX'];
@@ -223,6 +223,39 @@
             <li class="reveal" style="--d:{{ $loop->index }}"><i aria-hidden="true"></i><small>{{ $n($loop->iteration) }}</small><h4>{{ __($step) }}</h4>@if (__($step) !== $step)<em>{{ $step }}</em>@endif<p>{{ __($text) }}</p></li>
           @endforeach
         </ol>
+      </div>
+    </section>
+
+    <section class="price" id="pricing">
+      <div class="wrap">
+        <p class="eyebrow reveal">[ 07 ] {{ __('Photo and video packages') }} — <b>Pricing</b></p>
+        <h2 class="split" aria-label="Photo &amp; video.">{!! $split('Photo & video.', 'chrome') !!}</h2>
+        <div class="price__grid">
+          @foreach ($me['pricing']['packages'] as $pack)
+            <article class="pack reveal" style="--d:{{ $loop->index }}">
+              <h3>{{ $pack['name'] }}</h3>
+              <p class="pack__price">{{ $pack['price'] }} <small>{{ app()->getLocale() === 'vi' ? 'VNĐ' : 'VND' }}</small></p>
+              <ul>@foreach ($pack['items'] as $item)<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ $item }}</li>@endforeach</ul>
+              <a class="btn" href="#write" data-pack="{{ __('I would like to book the photo and video :name (:price VND).', ['name' => Str::lower($pack['name']), 'price' => $pack['price']]) }}">{{ __('Book :name', ['name' => Str::lower($pack['name'])]) }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+          @endforeach
+        </div>
+        <h3 class="price__sub reveal">{{ __('Photo only or video only') }}</h3>
+        <div class="price__grid price__grid--two">
+          @foreach ($me['pricing']['singles'] as $single)
+            <article class="pack reveal" style="--d:{{ $loop->index }}">
+              <h3>{{ $single['name'] }}</h3>
+              <p class="pack__text">{{ $single['text'] }}</p>
+              <dl>@foreach ($single['rates'] as $time => $price)<div><dt>{{ $time }}</dt><dd>{{ $price }} <small>{{ app()->getLocale() === 'vi' ? 'VNĐ' : 'VND' }}</small></dd></div>@endforeach</dl>
+              <a class="btn" href="#write" data-pack="{{ __('I would like to book: :name.', ['name' => Str::lower($single['name'])]) }}">{{ __('Book :name', ['name' => Str::lower($single['name'])]) }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+          @endforeach
+        </div>
+        <div class="price__time reveal">
+          <h3>{{ __('Estimated delivery') }}</h3>
+          <dl>@foreach ($me['pricing']['delivery'] as $label => $value)<div><dt>{{ $label }}</dt><dd>{{ $value }}</dd></div>@endforeach</dl>
+        </div>
+        <p class="price__note reveal">{{ $me['pricing']['note'] }}</p>
       </div>
     </section>
 

@@ -212,6 +212,14 @@
   const form = $('.write');
   const note = $('.write__status', form);
   form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
+  // Bấm đặt gói thì điền sẵn lời nhắn, không ghi đè nội dung khách tự viết
+  const packs = $$('[data-pack]');
+  packs.forEach((a) => a.addEventListener('click', () => {
+    const { message } = form.elements;
+    if (message.value.trim() && !packs.some((p) => p.dataset.pack === message.value)) return;
+    message.value = a.dataset.pack;
+    message.removeAttribute('aria-invalid');
+  }));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const send = $('button', form);

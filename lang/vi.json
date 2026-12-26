@@ -118,5 +118,12 @@
     "Please check the highlighted fields.": "Bạn kiểm tra lại các ô được đánh dấu nhé.",
     "Message not sent yet.": "Tin nhắn chưa gửi được.",
     "Send it by email instead": "Gửi qua email",
+    "Pricing": "Báo giá",
+    "Photo and video packages": "Gói quay chụp",
+    "Book :name": "Đặt :name",
+    "I would like to book the photo and video :name (:price VND).": "Mình muốn đặt quay chụp :name (:price VNĐ).",
+    "Photo only or video only": "Chụp ảnh hoặc quay video",
+    "I would like to book: :name.": "Mình muốn đặt :name.",
+    "Estimated delivery": "Thời gian bàn giao dự kiến",
     "Tell me about your project": "Kể mình nghe về dự án của bạn"
 }
