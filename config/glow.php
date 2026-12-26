@@ -19,7 +19,7 @@ return [
         'en' => 'Freelancer in design, photography, video editing and event coordination, based in Da Nang.',
     ],
     // ID 6 dự án tiêu biểu theo thứ tự hiển thị. Để trống thì tự lấy xen kẽ từng loại.
-    'featured' => [29, 2, 17, 16, 19, 31],
+    'featured' => [29, 2, 32, 39, 19, 33],
     // Bảng giá quay chụp. Sửa giá hoặc nội dung thì sửa cả hai ngôn ngữ.
     'pricing' => [
         'vi' => [
@@ -96,5 +96,5 @@ return [
         ],
     ],
     // Tên khách hàng / dự án chạy ngang, rút từ danh sách dự án trong admin.
-    'partners' => ['Fuji Asia Cuisine', 'Mộc Điêu', 'Loan Market', 'Mía Việt', 'Yên Coffee & Tea', 'Wonder Gym', 'Zlight Agency', 'Linda Market'],
+    'partners' => ['Fuji Asia Cuisine', 'Mộc Diệu', 'Loan Market', 'Mía Việt', 'Yên Coffee & Tea', 'Wonder Gym', 'Zlight Agency', 'Linda Market'],
 ];

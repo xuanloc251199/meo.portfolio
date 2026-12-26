@@ -148,7 +148,7 @@
             <p class="files__bar"><i></i><i></i><i></i><span>C:/ARCHIVE/<b>{{ $n($loop->iteration) }}_{{ Str::upper(Str::slug($folderNames[$type] ?? $type)) }}</b></span></p>
             <ul>
               @foreach ($items as $p)
-                <li style="--i:{{ min($loop->index, 12) }}"><a @if ($isLink($p->link)) href="{{ $p->link }}" target="_blank" rel="noopener" @endif><i></i><b>{{ $p->tr('title') }}</b><span>{{ $p->tags->pluck('name')->join(' · ') }}</span><span>{{ __($p->type_label) }}</span><em aria-hidden="true">↗</em></a></li>
+                <li style="--i:{{ min($loop->index, 12) }}"><a @if ($isLink($p->link)) href="{{ $p->link }}" target="_blank" rel="noopener" @endif><i></i><b>{{ $p->tr('title') }}</b><span>{{ $p->tags->pluck('name')->join(' · ') }}</span><span>{{ __($p->type_label) }}</span><em aria-hidden="true">{{ $isLink($p->link) ? '↗' : '' }}</em></a></li>
               @endforeach
             </ul>
           </div>
@@ -182,7 +182,7 @@
                 <dl>
                   <div><dt>{{ __('Field') }}</dt><dd>{{ __($p->type_label) }}</dd></div>
                   <div><dt>{{ __('Format') }}</dt><dd>{{ $p->tags->first()?->name ?? '—' }}</dd></div>
-                  <div><dt>{{ __('Hosted on') }}</dt><dd>{{ str_contains((string) $p->link, 'github.com') ? 'GitHub' : ($isLink($p->link) ? 'Google Drive' : 'Portfolio') }}</dd></div>
+                  <div><dt>{{ __('Hosted on') }}</dt><dd>{{ match (true) { ! $isLink($p->link) => 'Portfolio', str_contains($p->link, 'github.com') => 'GitHub', str_contains($p->link, 'drive.google.com') => 'Google Drive', default => 'Website' } }}</dd></div>
                 </dl>
                 <ul class="chips">@foreach ($p->tags as $tag)<li>{{ $tag->name }}</li>@endforeach</ul>
                 @if ($isLink($p->link))<a class="btn btn--pill" href="{{ $p->link }}" target="_blank" rel="noopener">{{ __('View project details') }} <i aria-hidden="true">↗</i></a>@endif
